@@ -70,7 +70,7 @@
    "role": "support",
    "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/2492a15c575c12314907d0d77501ec337b4d56796bc7f03e5dfb50d415612bae.png",
    "wikiTitle": "Doctrine",
-   "wikiBytes": 7434
+   "wikiBytes": 7684
   },
   {
    "key": "domina",
@@ -342,7 +342,7 @@
    "role": "support",
    "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/47727b02a16e3bd7b2447d86ae1edf11587bc320b2aecb4f2f16a7ca4ad4e8a0.png",
    "wikiTitle": "Sombra",
-   "wikiBytes": 112934
+   "wikiBytes": 119187
   },
   {
    "key": "symmetra",
@@ -358,7 +358,7 @@
    "role": "damage",
    "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/ce17118cedc29b0d2ac1e059666bed36b9531c85079b0b894bb402d12c917ba9.png",
    "wikiTitle": "Torbjörn",
-   "wikiBytes": 75825
+   "wikiBytes": 75859
   },
   {
    "key": "tracer",

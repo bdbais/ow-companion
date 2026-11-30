@@ -50466,7 +50466,15 @@
     {
      "name": "Cyberspace",
      "description": "Launch a projectile that explodes on impact, creating a zone that weakens enemies and heals allies.",
-     "icon": "ability_sombra_2.png"
+     "icon": "ability_sombra_2.png",
+     "damage": 20.0,
+     "cooldown": 13.0,
+     "castTime": null,
+     "damageLines": [
+      "20 (explosion)",
+      "30 per second (zone)"
+     ],
+     "damageUncertain": false
     },
     {
      "name": "Translocator",
@@ -50500,24 +50508,24 @@
    "heroNumber": 23,
    "perks": [
     {
-     "name": "Encrypted Upload",
-     "tier": "minor",
-     "description": "Hack can be used while invisible, successful hacks increase the duration of stealth by 3 seconds."
-    },
-    {
      "name": "CTRL ALT ESC",
      "tier": "minor",
      "description": "Teleporting with Translocator while below half health initiates passive health regeneration."
     },
     {
-     "name": "High-Speed Bandwidth",
-     "tier": "major",
-     "description": "Hacked health packs grant allies 25% movement speed and 50 overhealth for 4 seconds."
+     "name": "Life Hack",
+     "tier": "minor",
+     "description": "EMP applies hotfix to all nearby allies."
     },
     {
-     "name": "Viral Replication",
+     "name": "Data Packet",
      "tier": "major",
-     "description": "Hitting a hacked enemy with Virus spreads Virus to enemies within 8 meters."
+     "description": "Hacking health packs with Hotfix reduces its main cooldown by 4 seconds"
+    },
+    {
+     "name": "Cybersecurity",
+     "tier": "major",
+     "description": "Cyberspace's healing is doubled on allies below half health"
     }
    ],
    "patches": [

@@ -1010,27 +1010,27 @@
   },
   {
    "hero": "Sombra",
-   "name": "Encrypted Upload",
-   "tier": "minor",
-   "description": "Hack can be used while invisible, successful hacks increase the duration of stealth by 3 seconds."
-  },
-  {
-   "hero": "Sombra",
    "name": "CTRL ALT ESC",
    "tier": "minor",
    "description": "Teleporting with Translocator while below half health initiates passive health regeneration."
   },
   {
    "hero": "Sombra",
-   "name": "High-Speed Bandwidth",
-   "tier": "major",
-   "description": "Hacked health packs grant allies 25% movement speed and 50 overhealth for 4 seconds."
+   "name": "Life Hack",
+   "tier": "minor",
+   "description": "EMP applies hotfix to all nearby allies."
   },
   {
    "hero": "Sombra",
-   "name": "Viral Replication",
+   "name": "Data Packet",
    "tier": "major",
-   "description": "Hitting a hacked enemy with Virus spreads Virus to enemies within 8 meters."
+   "description": "Hacking health packs with Hotfix reduces its main cooldown by 4 seconds"
+  },
+  {
+   "hero": "Sombra",
+   "name": "Cybersecurity",
+   "tier": "major",
+   "description": "Cyberspace's healing is doubled on allies below half health"
   },
   {
    "hero": "Symmetra",

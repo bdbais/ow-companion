@@ -6570,6 +6570,42 @@
   },
   {
    "hero": "Sombra",
+   "name": "Hotfix",
+   "kind": "weapon",
+   "healPerShot": 65.0,
+   "healPerSecond": null,
+   "fireRate": null,
+   "ammo": null,
+   "reloadTime": null,
+   "statedHps": false,
+   "detail": "65 (instant) / 25 per second (over time) / 175 (capacity)"
+  },
+  {
+   "hero": "Sombra",
+   "name": "Cyberspace",
+   "kind": "weapon",
+   "healPerShot": 40.0,
+   "healPerSecond": null,
+   "fireRate": null,
+   "ammo": null,
+   "reloadTime": null,
+   "statedHps": false,
+   "detail": "40 (explosion) / 30 per second (zone)"
+  },
+  {
+   "hero": "Sombra",
+   "name": "Cybersecurity",
+   "kind": "weapon",
+   "healPerShot": 80.0,
+   "healPerSecond": null,
+   "fireRate": null,
+   "ammo": null,
+   "reloadTime": null,
+   "statedHps": false,
+   "detail": "80 (explosion) / 60 per second (zone)"
+  },
+  {
+   "hero": "Sombra",
    "name": "White Hat",
    "kind": "weapon",
    "healPerShot": 100.0,

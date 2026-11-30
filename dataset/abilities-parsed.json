@@ -1115,6 +1115,20 @@
   },
   {
    "hero": "Sombra",
+   "name": "Cyberspace",
+   "kind": "ability",
+   "damage": 20.0,
+   "damagePerSecond": 30.0,
+   "cooldown": 13.0,
+   "castTime": null,
+   "lines": [
+    "20 (explosion)",
+    "30 per second (zone)"
+   ],
+   "uncertain": false
+  },
+  {
+   "hero": "Sombra",
    "name": "Virus",
    "kind": "ability",
    "damage": 75.0,
