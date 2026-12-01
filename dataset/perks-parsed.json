@@ -2,15 +2,15 @@
  "perks": [
   {
    "hero": "Ana",
-   "name": "Groggy",
-   "tier": "minor",
-   "description": "Enemies waking up from Sleep Dart are slowed and take 50 damage for 2 seconds."
-  },
-  {
-   "hero": "Ana",
    "name": "Speed Serum",
    "tier": "minor",
    "description": "Nano Boost grants a 30% movement speed boost to both Ana and her target."
+  },
+  {
+   "hero": "Ana",
+   "name": "Local Anesthetic",
+   "tier": "minor",
+   "description": "Sleep dart explodes on impact, slowing enemies and dealing 45 damage over 3 seconds."
   },
   {
    "hero": "Ana",
@@ -688,7 +688,7 @@
    "hero": "Mercy",
    "name": "Chain Boost",
    "tier": "major",
-   "description": "Caduceus Staff's damdge boost is increased by 5% and links to a second nearby ally."
+   "description": "Caduceus Staff's damage boost is increased by 5% and links to a second nearby ally."
   },
   {
    "hero": "Mercy",
@@ -890,15 +890,15 @@
   },
   {
    "hero": "Shion",
-   "name": "Rapid Reload",
-   "tier": "minor",
-   "description": "Evade reloads 9 ammo."
-  },
-  {
-   "hero": "Shion",
    "name": "X Machina",
    "tier": "minor",
    "description": "Execution does 20% more damage to enemies below half health."
+  },
+  {
+   "hero": "Shion",
+   "name": "Survival Instinct",
+   "tier": "minor",
+   "description": "Evade's overhealth duration is increased by 1 second."
   },
   {
    "hero": "Shion",

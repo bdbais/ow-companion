@@ -1193,7 +1193,7 @@
     "falloff": null
    },
    "spread": null,
-   "velocity": 60.0,
+   "velocity": 30.0,
    "fireRate": 0.67,
    "shotTime": 1.4925373134328357,
    "ammo": 16.0,

@@ -8403,19 +8403,6 @@
    "extraAbilities": [
     {
      "hero": "Ana",
-     "name": "Groggy",
-     "kind": "perk",
-     "damage": 50.0,
-     "damagePerSecond": null,
-     "cooldown": null,
-     "castTime": null,
-     "lines": [
-      "50"
-     ],
-     "uncertain": false
-    },
-    {
-     "hero": "Ana",
      "name": "Biotic Bounce",
      "kind": "perk",
      "damage": 60.0,
@@ -8426,20 +8413,33 @@
       "60"
      ],
      "uncertain": false
+    },
+    {
+     "hero": "Ana",
+     "name": "Groggy",
+     "kind": "perk",
+     "damage": 50.0,
+     "damagePerSecond": null,
+     "cooldown": null,
+     "castTime": null,
+     "lines": [
+      "50"
+     ],
+     "uncertain": false
     }
    ],
    "releaseDate": "2016-07-19",
    "heroNumber": 22,
    "perks": [
     {
-     "name": "Groggy",
-     "tier": "minor",
-     "description": "Enemies waking up from Sleep Dart are slowed and take 50 damage for 2 seconds."
-    },
-    {
      "name": "Speed Serum",
      "tier": "minor",
      "description": "Nano Boost grants a 30% movement speed boost to both Ana and her target."
+    },
+    {
+     "name": "Local Anesthetic",
+     "tier": "minor",
+     "description": "Sleep dart explodes on impact, slowing enemies and dealing 45 damage over 3 seconds."
     },
     {
      "name": "Headhunter",
@@ -41625,7 +41625,7 @@
     {
      "name": "Chain Boost",
      "tier": "major",
-     "description": "Caduceus Staff's damdge boost is increased by 5% and links to a second nearby ally."
+     "description": "Caduceus Staff's damage boost is increased by 5% and links to a second nearby ally."
     },
     {
      "name": "Double Dose",
@@ -54834,14 +54834,14 @@
    "heroNumber": 52,
    "perks": [
     {
-     "name": "Rapid Reload",
-     "tier": "minor",
-     "description": "Evade reloads 9 ammo."
-    },
-    {
      "name": "X Machina",
      "tier": "minor",
      "description": "Execution does 20% more damage to enemies below half health."
+    },
+    {
+     "name": "Survival Instinct",
+     "tier": "minor",
+     "description": "Evade's overhealth duration is increased by 1 second."
     },
     {
      "name": "Refuel",

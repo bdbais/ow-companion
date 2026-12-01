@@ -28,19 +28,6 @@
   },
   {
    "hero": "Ana",
-   "name": "Groggy",
-   "kind": "perk",
-   "damage": 50.0,
-   "damagePerSecond": null,
-   "cooldown": null,
-   "castTime": null,
-   "lines": [
-    "50"
-   ],
-   "uncertain": false
-  },
-  {
-   "hero": "Ana",
    "name": "Biotic Bounce",
    "kind": "perk",
    "damage": 60.0,
@@ -49,6 +36,19 @@
    "castTime": null,
    "lines": [
     "60"
+   ],
+   "uncertain": false
+  },
+  {
+   "hero": "Ana",
+   "name": "Groggy",
+   "kind": "perk",
+   "damage": 50.0,
+   "damagePerSecond": null,
+   "cooldown": null,
+   "castTime": null,
+   "lines": [
+    "50"
    ],
    "uncertain": false
   },
