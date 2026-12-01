@@ -218,6 +218,18 @@
   },
   {
    "hero": "Doctrine",
+   "name": "Cost of Life",
+   "kind": "weapon",
+   "healPerShot": 66.0,
+   "healPerSecond": null,
+   "fireRate": null,
+   "ammo": null,
+   "reloadTime": null,
+   "statedHps": false,
+   "detail": "66 healing (Base shot) / 132 healing (Infused shot)"
+  },
+  {
+   "hero": "Doctrine",
    "name": "Deliverance",
    "kind": "ultimate",
    "healPerShot": 5.0,
