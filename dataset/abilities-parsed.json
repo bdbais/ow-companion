@@ -988,6 +988,22 @@
   },
   {
    "hero": "Roadhog",
+   "name": "Trash Compactor",
+   "kind": "ability",
+   "damage": 200.0,
+   "damagePerSecond": null,
+   "cooldown": 10.0,
+   "castTime": null,
+   "lines": [
+    "85-210 (min - max charge direct hit)",
+    "75 - 23 (min charge area of effect)",
+    "200 - 60 (max charge area of effect",
+    "30% of damage absorbed (conversion rate)"
+   ],
+   "uncertain": true
+  },
+  {
+   "hero": "Roadhog",
    "name": "Chain Hook",
    "kind": "ability",
    "damage": 25.0,
@@ -998,6 +1014,19 @@
     "25"
    ],
    "uncertain": false
+  },
+  {
+   "hero": "Roadhog",
+   "name": "Toxic Exhaust",
+   "kind": "perk",
+   "damage": null,
+   "damagePerSecond": 20.0,
+   "cooldown": null,
+   "castTime": null,
+   "lines": [
+    "20 per second"
+   ],
+   "uncertain": true
   },
   {
    "hero": "Shion",

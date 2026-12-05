@@ -274,27 +274,6 @@
    "raw": "4.25 – 1.275 (per pellet)"
   },
   {
-   "hero": "Roadhog",
-   "weapon": "Trash Compactor",
-   "field": "falloff",
-   "reason": "falloff differs by condition, took the first",
-   "raw": "None (pre-detonation) / 24 - 39 meters (post-detonation)"
-  },
-  {
-   "hero": "Roadhog",
-   "weapon": "Trash Compactor",
-   "field": "falloff",
-   "reason": "damage is a near/far pair but no falloff range was found",
-   "raw": "None (pre-detonation)\n24 - 39 meters (post-detonation)"
-  },
-  {
-   "hero": "Roadhog",
-   "weapon": "Trash Compactor",
-   "field": "required",
-   "reason": "missing fireRate",
-   "raw": ""
-  },
-  {
    "hero": "Sierra",
    "weapon": "Helix Rifle",
    "field": "spread",

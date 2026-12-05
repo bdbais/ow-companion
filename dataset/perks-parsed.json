@@ -872,9 +872,9 @@
   },
   {
    "hero": "Roadhog",
-   "name": "Shrapnel Launcher",
+   "name": "Here, Piggy Piggy",
    "tier": "minor",
-   "description": "Extend the range of Scrap Gun's secondary fire by 50% and tighten its burst spread by 25%."
+   "description": "During Whole Hog, Chain Hook's cooldown is reduced by 80%."
   },
   {
    "hero": "Roadhog",
@@ -884,9 +884,9 @@
   },
   {
    "hero": "Roadhog",
-   "name": "Pulled Pork",
+   "name": "Toxic Exhaust",
    "tier": "major",
-   "description": "Gain overhealth based on how far you pull enemies with Chain Hook, up to 300."
+   "description": "Enemies in front of Roadhog while Trash Compactor is active are slowed by 30% and take 20 damage per second."
   },
   {
    "hero": "Shion",

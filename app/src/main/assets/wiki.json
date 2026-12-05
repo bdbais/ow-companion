@@ -44307,7 +44307,17 @@
     {
      "name": "Trash Compactor",
      "description": "Absorb enemy projectiles, compacting them into an explosive ball of scrap.",
-     "icon": "ability_roadhog_1.png"
+     "icon": "ability_roadhog_1.png",
+     "damage": 200.0,
+     "cooldown": 10.0,
+     "castTime": null,
+     "damageLines": [
+      "85-210 (min - max charge direct hit)",
+      "75 - 23 (min charge area of effect)",
+      "200 - 60 (max charge area of effect",
+      "30% of damage absorbed (conversion rate)"
+     ],
+     "damageUncertain": true
     },
     {
      "name": "Chain Hook",
@@ -44332,7 +44342,21 @@
      "icon": "ability_roadhog_4.png"
     }
    ],
-   "extraAbilities": [],
+   "extraAbilities": [
+    {
+     "hero": "Roadhog",
+     "name": "Toxic Exhaust",
+     "kind": "perk",
+     "damage": null,
+     "damagePerSecond": 20.0,
+     "cooldown": null,
+     "castTime": null,
+     "lines": [
+      "20 per second"
+     ],
+     "uncertain": true
+    }
+   ],
    "releaseDate": "2016-05-24",
    "heroNumber": null,
    "perks": [
@@ -44342,9 +44366,9 @@
      "description": "Chain Hook hits reload 4 ammo."
     },
     {
-     "name": "Shrapnel Launcher",
+     "name": "Here, Piggy Piggy",
      "tier": "minor",
-     "description": "Extend the range of Scrap Gun's secondary fire by 50% and tighten its burst spread by 25%."
+     "description": "During Whole Hog, Chain Hook's cooldown is reduced by 80%."
     },
     {
      "name": "Hogdrogen Exposure",
@@ -44352,9 +44376,9 @@
      "description": "Take A Breather also heals nearby allies for 50% of its healing."
     },
     {
-     "name": "Pulled Pork",
+     "name": "Toxic Exhaust",
      "tier": "major",
-     "description": "Gain overhealth based on how far you pull enemies with Chain Hook, up to 300."
+     "description": "Enemies in front of Roadhog while Trash Compactor is active are slowed by 30% and take 20 damage per second."
     }
    ],
    "patches": [

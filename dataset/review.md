@@ -10,10 +10,9 @@ An override is keyed by `"Hero|Weapon name"` and merges over the parsed weapon:
 { "weapons": { "Ana|Biotic Rifle": { "fireRate": 1.25, "reviewed": true } } }
 ```
 
-## Weapons excluded from the chart until corrected (2)
+## Weapons excluded from the chart until corrected (1)
 
 - **Doctrine — Infuse** no shot type given, assumed a linear projectile, missing damage, fireRate
-- **Roadhog — Trash Compactor** falloff differs by condition, took the first, damage is a near/far pair but no falloff range was found, missing fireRate
 
 ## Field-level warnings on weapons that are otherwise usable (66)
 

@@ -1758,35 +1758,6 @@
    "complete": true
   },
   {
-   "name": "Trash Compactor",
-   "hero": "Roadhog",
-   "perk": null,
-   "baseWeapon": null,
-   "mousebutton": "M2",
-   "type": "linear projectile",
-   "behavior": "standard",
-   "pellets": [
-    1.0
-   ],
-   "damage": {
-    "dpshot": [
-     85.0,
-     210.0
-    ],
-    "falloff": null
-   },
-   "spread": null,
-   "velocity": 50.0,
-   "fireRate": null,
-   "shotTime": null,
-   "ammo": 6.0,
-   "reloadTime": 1.75,
-   "critFactor": 1.0,
-   "dpsPeriodBase": null,
-   "dpsPeriodAdd": 0.2916666666666667,
-   "complete": false
-  },
-  {
    "name": "Kira Pistols",
    "hero": "Shion",
    "perk": null,
