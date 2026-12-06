@@ -50496,7 +50496,7 @@
      "castTime": null,
      "damageLines": [
       "20 (explosion)",
-      "30 per second (zone)"
+      "25 per second (zone)"
      ],
      "damageUncertain": false
     },
