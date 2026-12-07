@@ -7,8 +7,8 @@
 import { useMemo } from "preact/hooks";
 import type { HeroWiki, WeaponSpec } from "../../data/model";
 import { t } from "../../i18n";
+import { localised } from "../../store";
 import { makeTarget, shotsToKill, targetsFrom, targetTotal, type BreakpointResult, type Target } from "../../sim/breakpoints";
-import { localised } from "./heroes";
 
 export interface WeaponBreakpoints {
   weapon: WeaponSpec;

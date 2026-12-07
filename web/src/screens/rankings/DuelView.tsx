@@ -7,14 +7,14 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { plural, t } from "../../i18n";
-import { raw, weaponSet } from "../../store";
+import { localised, raw, weaponSet } from "../../store";
 import { targetTotal } from "../../sim/breakpoints";
 import { Verdict } from "../../sim/duel";
 import { weaponId } from "../../sim/model";
 import { selfHealRate, selfHealsFor, type SelfHeal } from "../../sim/selfHeal";
 import type { WeaponSpec } from "../../data/model";
 import { poolFor, type DuelResult } from "../chart/pool";
-import { fixed, localised, roundToInt } from "../chart/names";
+import { fixed, roundToInt } from "../chart/names";
 import { healing } from "./rankingsStore";
 import { attackersOf, clampIndex, readIndex, saveIndex, targetsOf } from "./targets";
 

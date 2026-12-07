@@ -6,7 +6,7 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { t } from "../../i18n";
-import { raw } from "../../store";
+import { localised, raw } from "../../store";
 import { AimTarget } from "./AimTarget";
 import { ChartView } from "./ChartView";
 import {
@@ -36,8 +36,8 @@ import {
   setSortOrder,
   settings,
 } from "./chartStore";
-import { FilterTaps } from "./filterTaps";
-import { fixed, localised, roundToInt } from "./names";
+import { FilterTaps } from "../../common/filterTaps";
+import { fixed, roundToInt } from "./names";
 import "./chart.css";
 
 /** Below this the controls stack above the chart; at or above it they sit beside it. */

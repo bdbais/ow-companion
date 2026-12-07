@@ -4,17 +4,17 @@
 // browser's back button does what Android's BackHandler did, and other screens can link here.
 
 import { signal } from "@preact/signals";
-import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { useEffect, useMemo, useState } from "preact/hooks";
 import { navigate } from "../../App";
 import { RangePanel } from "../../common/RangePanel";
 import { Presets } from "../../common/rangeModel";
-import { RangeSounds } from "../../common/rangeSounds";
+import { useTapOrder } from "../../common/tapOrder";
 import { mediaUrl } from "../../data/dataset";
 import type { HeroWiki } from "../../data/model";
 import { t } from "../../i18n";
 import { Icon } from "../../icons";
-import { weaponSet, wikiData } from "../../store";
-import { FilterTaps } from "./filterTaps";
+import { localised, weaponSet, wikiData } from "../../store";
+import { FilterTaps } from "../../common/filterTaps";
 import { HeroDetail } from "./HeroDetail";
 import {
   findHero,
@@ -23,11 +23,9 @@ import {
   HeroRole,
   HeroSort,
   isNarrowed,
-  localised,
   parseHeroColor,
   roleName,
   roleOf,
-  shortlist,
   visibleHeroes,
 } from "./heroes";
 import "./wiki.css";
@@ -138,45 +136,10 @@ function NarrowRoster(props: { heroes: HeroWiki[]; onOpen: (key: string) => void
   return <HeroGrid heroes={props.heroes} selectedKey={null} onOpen={props.onOpen} />;
 }
 
-/**
- * Keeps the order the cards were tapped in, while the list is narrowed.
- *
- * Deliberately unforgiving: a wrong tap does not shuffle the sequence along, it starts it
- * over, so pressing everything in turn gets you a noise and nothing else.
- */
-function useTapOrder() {
-  const sounds = useMemo(() => new RangeSounds(), []);
-  const pressed = useRef<string[]>([]);
-  const [opened, setOpened] = useState(false);
-
-  const tap = (name: string) => {
-    // Every tap answers, right or wrong.
-    sounds.note();
-    sounds.miss();
-    const list = shortlist();
-    const next = pressed.current.length;
-    if (next < list.length && list[next] === name) {
-      pressed.current = [...pressed.current, name];
-      if (pressed.current.length === list.length) setOpened(true);
-    } else {
-      // A wrong one can still be the first of a fresh attempt.
-      pressed.current = list[0] === name ? [name] : [];
-    }
-  };
-  const close = () => {
-    setOpened(false);
-    pressed.current = [];
-  };
-  return { opened, tap, close };
-}
-
 function HeroGrid(props: { heroes: HeroWiki[]; selectedKey: string | null; onOpen: (key: string) => void }) {
   const narrowed = isNarrowed(query.value);
-  const order = useTapOrder();
+  const order = useTapOrder(narrowed);
   const visible = visibleHeroes(props.heroes, { query: query.value, roles: roles.value, sort: sort.value }, localised);
-
-  // A new narrowing starts a new sequence, as remember(active) did.
-  useEffect(() => order.close(), [narrowed]);
 
   return (
     <div class="wiki-roster">

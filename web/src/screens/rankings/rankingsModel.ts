@@ -1,15 +1,14 @@
 // Port of the pure parts of ui/leaderboard/LeaderboardViewModel.kt (state, filters, the
-// rankings that need no simulation) and ui/wiki/Combo.kt. No DOM, so the tests use it as is.
+// rankings that need no simulation); the combo itself is in sim/combo.ts. No DOM, so the tests use it as is.
 
 import {
-  damagingAbilities,
   type HealingSpec,
   type Hero,
   type HeroWiki,
   type UltimateSpec,
   type WeaponSet,
-  type WeaponSpec,
 } from "../../data/model";
+import { comboSteps, type ComboStep } from "../../sim/combo";
 import type { DamagePeak } from "../../sim/damageOptimizer";
 import { heroOf, healingPerSecond } from "../../sim/model";
 import { Modifiers } from "../../sim/modifiers";
@@ -91,16 +90,6 @@ export interface HealingEntry {
   hero: Hero | null;
 }
 
-/** One thing you press, and what it is worth. */
-export interface ComboStep {
-  name: string;
-  damage: number;
-  /** Seconds this step takes before the next one can start. */
-  seconds: number;
-  /** True when the figure is a second of sustained fire rather than one trigger pull. */
-  perSecond: boolean;
-}
-
 export interface ComboEntry {
   rank: number;
   hero: Hero | null;
@@ -176,54 +165,6 @@ export function releasedDates(heroes: readonly HeroWiki[]): Map<string, string> 
   const out = new Map<string, string>();
   for (const h of heroes) if (h.releaseDate !== null) out.set(h.name, h.releaseDate);
   return out;
-}
-
-/**
- * What one weapon adds to an opening, at point-blank range before falloff: one trigger pull,
- * or one second for a beam, whose ticks are far too small to mean anything on their own.
- */
-function contribution(spec: WeaponSpec): number {
-  const perPellet = spec.damage.dpshot[0] ?? 0.0;
-  const pellets = spec.pellets[0] ?? 1.0;
-  const perShot = perPellet * pellets;
-  if (!spec.type.includes("beam")) return perShot;
-  const ticks = spec.tickRate ?? spec.fireRate ?? 1.0;
-  return perShot * ticks;
-}
-
-/**
- * The most damage a hero can put on one target in a single opening: every ability once,
- * then a melee, then one shot of the hero's hardest-hitting weapon (Combo.stepsFor).
- */
-export function comboSteps(hero: HeroWiki, weapons: readonly WeaponSpec[]): ComboStep[] {
-  const steps: ComboStep[] = [];
-  damagingAbilities(hero)
-    .filter((a) => (a.damage ?? 0) > 0)
-    .sort(byDesc((a) => a.damage ?? 0))
-    .forEach((ability) =>
-      steps.push({ name: ability.name ?? "", damage: ability.damage ?? 0, seconds: ability.castTime ?? 0, perSecond: false }),
-    );
-
-  const mine = weapons.filter((w) => w.hero === hero.name);
-  const melee = mine.find((w) => w.name === "Quick Melee");
-  if (melee) steps.push({ name: melee.name, damage: contribution(melee), seconds: melee.shotTime ?? 1.0, perSecond: false });
-
-  // maxByOrNull: the first of equal maxima wins.
-  let best: WeaponSpec | null = null;
-  let bestValue = -Infinity;
-  for (const w of mine) {
-    if (w.name === "Quick Melee" || w.perk !== null) continue;
-    const value = contribution(w);
-    if (best === null || value > bestValue) {
-      best = w;
-      bestValue = value;
-    }
-  }
-  if (best) {
-    const beam = best.type.includes("beam");
-    steps.push({ name: best.name, damage: bestValue, seconds: beam ? 1.0 : best.shotTime ?? 0.0, perSecond: beam });
-  }
-  return steps;
 }
 
 export function rankCombos(set: WeaponSet, heroes: readonly HeroWiki[]): ComboEntry[] {

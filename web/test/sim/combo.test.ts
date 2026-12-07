@@ -1,8 +1,8 @@
 // The burst combo: abilities hardest first, then melee, then one shot (or one second of a beam).
 
 import { describe, expect, it } from "vitest";
-import { comboSteps, contribution } from "../../src/screens/wiki/combo";
-import { hero, shippedWeapons, shippedWiki, weapon } from "./fixtures";
+import { comboSteps, contribution } from "../../src/sim/combo";
+import { hero, shippedWeapons, shippedWiki, weapon } from "../wiki/fixtures";
 
 const ability = (name: string, damage: number | null, castTime: number | null = null) => ({
   name,
@@ -55,5 +55,21 @@ describe("comboSteps", () => {
         expect(step.damage).toBeGreaterThanOrEqual(0);
       }
     }
+  });
+
+  it("builds Roadhog's opening: abilities, then melee, then the hardest shot", () => {
+    const hog = shippedWiki().heroes.find((h) => h.name === "Roadhog")!;
+    const steps = comboSteps(hog, shippedWeapons().weapons);
+    const melee = steps.findIndex((s) => s.name === "Quick Melee");
+    expect(melee).toBeGreaterThan(0);
+    expect(steps[melee + 1]?.name).toBe("Scrap Gun");
+    console.log(steps.map((s) => `${s.name} ${s.damage}`).join(" + "));
+  });
+
+  it("counts a beam as one second of fire", () => {
+    const moira = shippedWiki().heroes.find((h) => h.name === "Moira");
+    if (!moira) return;
+    const last = comboSteps(moira, shippedWeapons().weapons).at(-1)!;
+    if (last.perSecond) expect(last.seconds).toBe(1);
   });
 });

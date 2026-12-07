@@ -72,3 +72,9 @@ export function fovFromMagnification(baseFov: number, magnification: number): nu
   if (!(magnification > 0)) throw new RangeError("a magnification has to be positive");
   return baseFov / magnification;
 }
+
+/** Two decimals, because the setting takes them: `((value * 100).roundToInt() / 100.0).toString()`. */
+export function format(value: number): string {
+  const rounded = Math.round(value * 100) / 100;
+  return Number.isInteger(rounded) ? rounded.toFixed(1) : String(rounded);
+}

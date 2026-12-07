@@ -1,7 +1,6 @@
 // Ports of MetaRatesTest, OfficialNotesTest, ReleaseVersionTest, UpdateSafetyTest (the
-// release half), SensitivityTest and FilterTapsTest, plus the player and custom logic.
+// release half), SensitivityTest, plus the player and custom logic.
 import { describe, expect, it } from "vitest";
-import { FilterTaps } from "../../src/common/filterTaps";
 import { REPORTS, fixedCount, groupByPlatform, socialMatching, SOCIAL_PLATFORMS } from "../../src/screens/about/aboutData";
 import {
   MAX_APK_BYTES,
@@ -15,7 +14,7 @@ import {
   trustedUrl,
 } from "../../src/screens/about/releaseChecker";
 import { applyTuning, neighbours, rankOf, formatValue, isPristine } from "../../src/screens/custom/customModel";
-import { DEFAULT_FOV, KNOWN, convert, fovFromMagnification, relative, format } from "../../src/screens/custom/sensitivity";
+import { DEFAULT_FOV, KNOWN_SCOPES, convert, fovFromMagnification, relative, format } from "../../src/sim/sensitivity";
 import {
   type HeroRate,
   MetaRepository,
@@ -245,34 +244,9 @@ describe("sensitivity", () => {
   it("a magnification is read the way players quote it, and only measured scopes ship", () => {
     expect(DEFAULT_FOV / scope).toBeCloseTo(2.02, 2);
     expect(fovFromMagnification(DEFAULT_FOV, DEFAULT_FOV / scope)).toBeCloseTo(scope, 9);
-    expect(KNOWN.map((k) => k.hero)).toEqual(["Ana", "Widowmaker"]);
+    expect(KNOWN_SCOPES.map((k) => k.hero)).toEqual(["Ana", "Widowmaker"]);
     expect(format(37.8912)).toBe("37.89");
     expect(format(50)).toBe("50.0");
-  });
-});
-
-describe("filter taps", () => {
-  const all = new Set(["tank", "damage", "support"]);
-  it("one tap removes, another puts back", () => {
-    const taps = new FilterTaps<string>();
-    const without = taps.onTap("tank", all, all, 0);
-    expect([...without].sort()).toEqual(["damage", "support"]);
-    expect(taps.onTap("tank", without, all, 5000)).toEqual(all);
-  });
-  it("two quick taps narrow to that one alone; again clears", () => {
-    const taps = new FilterTaps<string>();
-    expect(taps.onTap("tank", taps.onTap("tank", all, all, 1000), all, 1150)).toEqual(new Set(["tank"]));
-    const t2 = new FilterTaps<string>();
-    expect(t2.onTap("tank", t2.onTap("tank", new Set(["tank"]), all, 0), all, 120)).toEqual(all);
-  });
-  it("the second tap ignores what the first one did; different chips are not a double", () => {
-    const taps = new FilterTaps<string>();
-    const first = taps.onTap("tank", new Set(["damage"]), all, 0);
-    expect(first).toEqual(new Set(["damage", "tank"]));
-    expect(taps.onTap("tank", first, all, 100)).toEqual(new Set(["tank"]));
-    const t2 = new FilterTaps<string>();
-    expect(t2.onTap("damage", t2.onTap("tank", all, all, 0), all, 80)).toEqual(new Set(["support"]));
-    expect(new FilterTaps<string>().onTap("tank", new Set(["tank"]), all, 0)).toEqual(all);
   });
 });
 

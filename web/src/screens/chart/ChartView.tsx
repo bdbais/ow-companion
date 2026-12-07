@@ -23,7 +23,8 @@ import {
   type ChartRow,
 } from "./chartModel";
 import { setZoom, zoom as zoomSignal } from "./chartStore";
-import { fixed, heroColor, localised } from "./names";
+import { localised } from "../../store";
+import { fixed, heroColor } from "./names";
 
 const TIMELINE = MAX_TIME * TIMESCALE;
 

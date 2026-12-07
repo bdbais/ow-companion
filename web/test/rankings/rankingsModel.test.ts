@@ -1,5 +1,5 @@
-// The rankings' filters and the lists that need no simulation (LeaderboardViewModel.kt,
-// Combo.kt), plus a sanity check of the peak search the Weapons tab runs in its workers.
+// The rankings' filters and the lists that need no simulation (LeaderboardViewModel.kt),
+// plus a sanity check of the peak search the Weapons tab runs in its workers.
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -13,7 +13,6 @@ import {
   NO_BUFFS,
   arrivedInEra,
   buffModifiers,
-  comboSteps,
   rankCombos,
   rankHealing,
   rankPeaks,
@@ -66,22 +65,6 @@ describe("lists without simulation", () => {
     expect(healing.length).toBeGreaterThan(0);
     expect(healing.every((h) => h.source.kind === "weapon")).toBe(true);
     for (let i = 1; i < healing.length; i++) expect(healing[i - 1].healingPerSecond).toBeGreaterThanOrEqual(healing[i].healingPerSecond);
-  });
-
-  it("builds Roadhog's opening: abilities, then melee, then the hardest shot", () => {
-    const hog = wiki.heroes.find((h) => h.name === "Roadhog")!;
-    const steps = comboSteps(hog, set.weapons);
-    const melee = steps.findIndex((s) => s.name === "Quick Melee");
-    expect(melee).toBeGreaterThan(0);
-    expect(steps[melee + 1]?.name).toBe("Scrap Gun");
-    console.log(steps.map((s) => `${s.name} ${s.damage}`).join(" + "));
-  });
-
-  it("counts a beam as one second of fire", () => {
-    const moira = wiki.heroes.find((h) => h.name === "Moira");
-    if (!moira) return;
-    const last = comboSteps(moira, set.weapons).at(-1)!;
-    if (last.perSecond) expect(last.seconds).toBe(1);
   });
 
   it("ranks combos by total and filters them like the rest", () => {

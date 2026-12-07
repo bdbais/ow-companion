@@ -6,12 +6,12 @@
 
 import { useMemo, useState } from "preact/hooks";
 import { plural, t } from "../../i18n";
-import { weaponSet } from "../../store";
+import { localised, weaponSet } from "../../store";
 import type { DamagePeak } from "../../sim/damageOptimizer";
 import { shotsToKill, targetTotal } from "../../sim/breakpoints";
 import { HERO_ROLES, ROLE_LABEL, type HeroRole } from "../chart/chartModel";
-import { FilterTaps } from "../chart/filterTaps";
-import { fixed, heroColor, localised, roundToInt } from "../chart/names";
+import { FilterTaps } from "../../common/filterTaps";
+import { fixed, heroColor, roundToInt } from "../chart/names";
 import { DuelView } from "./DuelView";
 import {
   BUFF_TOGGLES,

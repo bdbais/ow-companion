@@ -1,11 +1,13 @@
 // Port of WikiViewModel.kt (WikiUiState, HeroSort) plus the small shared pieces the wiki
 // screen used from elsewhere: HeroRole (ui/chart/ChartState.kt), parseHeroColor
-// (ui/chart/ChartRowView.kt), roleName and localised (ui/common/Names.kt).
+// (ui/chart/ChartRowView.kt), and roleName (ui/common/Names.kt).
 
 import type { HeroWiki } from "../../data/model";
-import { lazy, maskedList, maskedText } from "../../common/masked";
+import { narrowed as isNarrowed, SHORTHAND as shorthand, SHORTLIST as shortlist } from "../../common/tapOrder";
 import { t } from "../../i18n";
-import { localName, namesReady } from "../../store";
+import { localName } from "../../store";
+
+export { isNarrowed, shorthand, shortlist };
 
 export const HeroRole = {
   Tank: { id: "Tank", label: "role_tank", keys: ["tank"] },
@@ -30,24 +32,10 @@ export const HeroSort = {
 export type HeroSort = keyof typeof HeroSort;
 export const HERO_SORTS: readonly HeroSort[] = ["Name", "Release", "Health", "Changes"];
 
-/** A term the roster does not contain. Masked so that reading this file does not spend it. */
-export const shorthand = lazy(() => maskedText("PtBfqA=="));
-
-/** What it resolves to, in the order it resolves to. */
-export const shortlist = lazy(() => maskedList("DcxYrB77O85ZsXbXNMQjghr+Pw=="));
-
 export interface WikiQuery {
   query: string;
   roles: ReadonlySet<HeroRole>;
   sort: HeroSort;
-}
-
-/**
- * Whether the query is the shorthand rather than a hero anybody is looking for. Typed in full
- * it narrows the list to three names and nothing else.
- */
-export function isNarrowed(query: string): boolean {
-  return query.trim().toLowerCase() === shorthand().toLowerCase();
 }
 
 const contains = (text: string | null | undefined, query: string) =>
@@ -135,20 +123,6 @@ export function roleName(role: string): string {
 
 export function capitalise(text: string): string {
   return text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
-}
-
-const ALT_FIRE = " Alt Fire";
-
-/**
- * Port of `localised()`: Blizzard's name for a hero, ability or item, and the one composed
- * name worth unpicking - "X Alt Fire", which no table carries whole.
- */
-export function localised(english: string | null | undefined): string {
-  const text = english ?? "";
-  if (text.endsWith(ALT_FIRE) && !(text in namesReady.value)) {
-    return t("weapon_alt_fire", localName(text.slice(0, -ALT_FIRE.length)));
-  }
-  return localName(text);
 }
 
 /** Java's `"%.Nf".format(value)` in the reader's locale: no grouping, fixed decimals. */

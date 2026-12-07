@@ -10,8 +10,8 @@ import type { StadiumItem, WeaponSet, WeaponSpec } from "../../data/model";
 import { lang, plural, t } from "../../i18n";
 import { heroOf } from "../../sim/model";
 import { applyStadiumItems, boostedAbilities } from "../../sim/stadiumStats";
-import { weaponSet } from "../../store";
-import { fixed, localised, parseHeroColor } from "../wiki/heroes";
+import { localised, weaponSet } from "../../store";
+import { fixed, parseHeroColor } from "../wiki/heroes";
 import {
   BUDGET_MAX,
   BUDGET_MIN,

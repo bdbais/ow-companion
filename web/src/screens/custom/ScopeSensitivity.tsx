@@ -3,7 +3,7 @@
 import { useState } from "preact/hooks";
 import { tr } from "../../common/text";
 import { t } from "../../i18n";
-import { DEFAULT_FOV, KNOWN, type Match, convert, format, relative } from "./sensitivity";
+import { DEFAULT_FOV, KNOWN_SCOPES, type Match, convert, format, relative } from "../../sim/sensitivity";
 
 const digitsOnly = (s: string) => s.replace(/[^0-9.]/g, "");
 
@@ -12,7 +12,7 @@ export function ScopeSensitivity() {
   const [match, setMatch] = useState<Match>("Centre");
   const [fromSens, setFromSens] = useState("37.89");
   const [targetFov, setTargetFov] = useState("");
-  const known = KNOWN[0];
+  const known = KNOWN_SCOPES[0];
   const from = fromSens.trim() === "" ? NaN : Number(fromSens);
   const target = targetFov.trim() === "" ? NaN : Number(targetFov);
 
@@ -31,7 +31,7 @@ export function ScopeSensitivity() {
       <p class="small subtle">{t(match === "Centre" ? "sens_match_centre_note" : "sens_match_ratio_note")}</p>
 
       {/* What to set on the scopes that have been measured. */}
-      {KNOWN.map((scope) => (
+      {KNOWN_SCOPES.map((scope) => (
         <Answer key={scope.hero} label={`${scope.hero} · ${scope.weapon}`} value={relative(fov, scope.fov, match)} detail={tr("sens_scope_fov", format(scope.fov))} />
       ))}
 

@@ -2,7 +2,7 @@
 // without waiting for it.
 
 import { describe, expect, it } from "vitest";
-import { FilterTaps } from "../../src/screens/chart/filterTaps";
+import { FilterTaps } from "../../src/common/filterTaps";
 
 const all = new Set(["tank", "damage", "support"]);
 

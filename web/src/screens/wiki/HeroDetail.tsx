@@ -5,10 +5,11 @@ import { mediaUrl } from "../../data/dataset";
 import type { HeroWiki, MatchupWiki, WeaponSpec } from "../../data/model";
 import { lang, t } from "../../i18n";
 import { Icon } from "../../icons";
-import { comboSteps } from "./combo";
+import { comboSteps } from "../../sim/combo";
 import { guidesFor, guideUrl, type HeroGuide } from "./guides";
 import { HeroBreakpoints } from "./HeroBreakpoints";
-import { capitalise, fixed, localised, parseHeroColor, roleName } from "./heroes";
+import { localised } from "../../store";
+import { capitalise, fixed, parseHeroColor, roleName } from "./heroes";
 import { PatchTimeline } from "./PatchTimeline";
 
 export const BUFF_GREEN = "var(--good)";

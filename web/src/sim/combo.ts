@@ -5,7 +5,7 @@
 // the wiki only ever describes combos in prose. The total and the time are facts; whether it
 // kills is not, so it never claims a kill.
 
-import { damagingAbilities, type HeroWiki, type WeaponSpec } from "../../data/model";
+import { damagingAbilities, type HeroWiki, type WeaponSpec } from "../data/model";
 
 /** One thing you press, and what it is worth. */
 export interface ComboStep {
