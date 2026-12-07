@@ -3,6 +3,7 @@ import { lazy, Suspense } from "preact/compat";
 import { t } from "./i18n";
 import { Icon } from "./icons";
 import { loadError, raw } from "./store";
+import { HelpFeedback } from "./shell/HelpFeedback";
 
 // Same sections, same order, same labels as the Android navigation bar.
 const SECTIONS = [
@@ -115,6 +116,11 @@ export function App() {
           <h1 key={route.section} class="topbar-title">
             {t(SECTIONS.find((s) => s.id === route.section)!.label)}
           </h1>
+          <HelpFeedback
+            section={route.section}
+            rest={route.rest}
+            pageTitle={t(SECTIONS.find((s) => s.id === route.section)!.label)}
+          />
         </header>
         {loadError.value ? (
           <div class="loading">{loadError.value}</div>

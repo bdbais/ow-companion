@@ -68,7 +68,10 @@ let counter = 0;
 /** Stands in for System.nanoTime(): unique within the session and increasing. */
 export function nextId(): string {
   counter = (counter + 1) % 1000;
-  return `${Date.now()}${String(counter).padStart(3, "0")}`;
+  // A shared room has several people adding tokens at once: a random tail keeps two ids made
+  // in the same millisecond on different machines apart.
+  const tail = Math.floor(Math.random() * 36 ** 4).toString(36).padStart(4, "0");
+  return `${Date.now()}${String(counter).padStart(3, "0")}${tail}`;
 }
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -142,6 +145,17 @@ export function moveToken(state: BoardState, id: string, x: number, y: number): 
 
 export function removeToken(state: BoardState, id: string): BoardState {
   return editFrame(state, (f) => ({ ...f, tokens: f.tokens.filter((t) => t.id !== id) }));
+}
+
+/**
+ * Takes a hero of the team being placed off the board: the second tap on the same face in
+ * the hero strip undoes the first, which is the one way to remove that needs no gesture.
+ */
+export function removeHero(state: BoardState, heroKey: string): BoardState {
+  return editFrame(state, (f) => ({
+    ...f,
+    tokens: f.tokens.filter((t) => !(t.side === state.adding && t.heroKey === heroKey)),
+  }));
 }
 
 export function setCaption(state: BoardState, text: string): BoardState {

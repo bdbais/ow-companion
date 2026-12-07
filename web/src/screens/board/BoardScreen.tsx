@@ -16,11 +16,25 @@ import * as M from "./model";
 import { allBoards, deleteBoard, saveBoard } from "./repository";
 import "./board.css";
 import { BoardLock } from "../../common/BoardLock";
+import { bindBoard, joinRoom, localChange, room, savedName } from "./room";
+import { RoomPanel } from "./RoomPanel";
 
 // Module-level, like a ViewModel: the plan survives switching to another tab and back.
 const state = signal<M.BoardState>(M.initialState());
 const saved = signal<M.Board[]>(allBoards());
-const update = (change: (s: M.BoardState) => M.BoardState) => (state.value = change(state.value));
+const update = (change: (s: M.BoardState) => M.BoardState) => {
+  const before = state.value;
+  state.value = change(before);
+  // In a shared room every change made here goes to the others; theirs arrive via bindBoard.
+  if (state.value.board !== before.board) localChange(before.board, state.value.board);
+};
+bindBoard(
+  () => state.value.board,
+  (board) => {
+    const frameIndex = Math.min(state.value.frameIndex, board.frames.length - 1);
+    state.value = { ...state.value, board, frameIndex };
+  },
+);
 
 type ExportKind = "pdf" | "video";
 
@@ -37,7 +51,7 @@ function useLandscape(): boolean {
   return landscape;
 }
 
-export default function BoardScreen(_: { rest: string[] }) {
+export default function BoardScreen({ rest }: { rest: string[] }) {
   const s = state.value;
   const frame = M.currentFrame(s);
   const roster = useMemo(() => rosterFrom(raw.value?.wiki), [raw.value]);
@@ -45,6 +59,15 @@ export default function BoardScreen(_: { rest: string[] }) {
   const [exporting, setExporting] = useState<ExportKind | null>(null);
   const [progress, setProgress] = useState(0);
   const landscape = useLandscape();
+
+  // An invite link (#/board/room/<CODE>) joins straight away, once, under the saved name.
+  useEffect(() => {
+    if (rest[0] === "room" && rest[1] && room.value?.code !== rest[1].toUpperCase()) {
+      // location.replace, not history.replaceState: the app must hear the address change, or
+      // opening the same link a second time would look already handled.
+      void joinRoom(rest[1], savedName()).then(() => location.replace("#/board"));
+    }
+  }, [rest[0], rest[1]]);
 
   async function runExport(kind: ExportKind) {
     if (exporting) return;
@@ -77,6 +100,7 @@ export default function BoardScreen(_: { rest: string[] }) {
       <h2 class="visually-hidden">{t("tab_board")}</h2>
       <div class="board-layout">
         <div class="board-side">
+          <RoomPanel />
           <SavedBoards />
           <FrameStrip />
           <input
@@ -94,18 +118,6 @@ export default function BoardScreen(_: { rest: string[] }) {
 
         {/* Two rows: what you are placing, then what you do with the result. */}
         <div class="board-row board-tools">
-          {M.SIDES.map((side) => (
-            <button
-              type="button"
-              key={side}
-              class={`chip side-chip side-${side}`}
-              aria-pressed={s.adding === side}
-              onClick={() => update((st) => ({ ...st, adding: side }))}
-            >
-              {t(side === "Ours" ? "board_side_ours" : "board_side_theirs")}
-            </button>
-          ))}
-          <span class="board-divider" aria-hidden="true" />
           {M.TOOLS.map((tool) => (
             <button
               type="button"
@@ -504,8 +516,27 @@ function BoardSurface() {
               title={name}
               onPointerDown={(e) => onTokenDown(token, e)}
               onKeyDown={(e) => onTokenKey(token, e)}
+              onContextMenu={(e) => {
+                // Right click is the mouse's long press.
+                e.preventDefault();
+                cancelPress();
+                update((st) => M.removeToken(st, token.id));
+              }}
+              onDblClick={() => update((st) => M.removeToken(st, token.id))}
             >
               <img src={portraitUrl(token.portrait)} alt="" draggable={false} />
+              <span
+                class="board-token__remove"
+                role="button"
+                aria-label={t("board_remove_token")}
+                onPointerDown={(e) => {
+                  e.stopPropagation();
+                  cancelPress();
+                  update((st) => M.removeToken(st, token.id));
+                }}
+              >
+                ×
+              </span>
             </button>
           );
         })}
@@ -552,7 +583,24 @@ function HeroStrip({ roster }: { roster: M.RosterHero[] }) {
   const taken = M.alreadyPlaced(s);
   return (
     <div class="board-heroes">
-      <p class="small subtle">{t("board_tap_to_add")}</p>
+      {/* Which team a tap adds to sits on the strip itself: under the board it went unseen,
+          and the other team's tokens looked missing. */}
+      <div class="board-team" role="group" aria-label={t("board_add_to")}>
+        <span class="board-team__label">{t("board_add_to")}</span>
+        {M.SIDES.map((side) => (
+          <button
+            type="button"
+            key={side}
+            class={`chip side-chip side-${side}`}
+            aria-pressed={s.adding === side}
+            onClick={() => update((st) => ({ ...st, adding: side }))}
+          >
+            <span class="side-dot" style={{ background: ringFor(side) }} aria-hidden="true" />
+            {t(side === "Ours" ? "board_side_ours" : "board_side_theirs")}
+          </button>
+        ))}
+      </div>
+      <p class="small subtle">{t("board_hint_web")}</p>
       <ul class="hero-strip" role="list">
         {roster.map((hero) => {
           const isTaken = taken.has(hero.key);
@@ -562,9 +610,10 @@ function HeroStrip({ roster }: { roster: M.RosterHero[] }) {
               <button
                 type="button"
                 class="hero-pick"
-                disabled={isTaken}
-                aria-label={name}
-                onClick={() => update((st) => M.addHero(st, hero))}
+                aria-pressed={isTaken}
+                aria-label={isTaken ? `${name}: ${t("board_remove_token")}` : name}
+                title={isTaken ? t("board_remove_token") : name}
+                onClick={() => update((st) => (isTaken ? M.removeHero(st, hero.key) : M.addHero(st, hero)))}
               >
                 {/* Greyed rather than hidden: a vanishing hero would look lost. */}
                 <img

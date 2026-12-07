@@ -58,8 +58,10 @@
 
 .board-token {
   position: absolute; padding: 0; border-style: solid; border-radius: 50%;
-  overflow: hidden; background: var(--surface); cursor: grab; touch-action: none;
+  overflow: visible; background: var(--surface); cursor: grab; touch-action: none;
 }
+/* The face is clipped, not the button, so the remove badge can sit on the rim. */
+.board-token img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .board-token:active { cursor: grabbing; }
 .tool-Arrow .board-token { cursor: crosshair; }
 .board-token img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
@@ -135,3 +137,55 @@
 
 /* Bottom-right corner of the board, above the tokens' layer. */
 .board-lock { position: absolute; right: 8px; bottom: 8px; z-index: 3; }
+
+/* Team chooser, on top of the hero strip. */
+.board-team { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.board-team__label { font: 600 12px "Barlow", sans-serif; text-transform: uppercase; letter-spacing: .04em; color: var(--steel); }
+.side-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+/* A face already on the board for this team: ringed, with a minus to say a tap takes it off. */
+.hero-pick[aria-pressed="true"] .portrait { opacity: .55; }
+.hero-pick[aria-pressed="true"]::after {
+  content: "−"; position: absolute; top: 0; right: 4px; width: 18px; height: 18px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--bad); color: #fff; font: 700 14px/1 "Barlow", sans-serif;
+}
+.hero-pick { position: relative; }
+/* The remove badge appears on hover or keyboard focus. */
+.board-token__remove {
+  position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%;
+  display: none; place-items: center; background: var(--bad); color: #fff; font: 700 14px/1 "Barlow", sans-serif;
+  cursor: pointer; box-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+}
+.board-token:hover .board-token__remove, .board-token:focus-visible .board-token__remove, .board-token:focus .board-token__remove { display: grid; }
+@media (hover: none) { .board-token:focus .board-token__remove { display: grid; } }
+
+/* ---- Plan together ------------------------------------------------------------------- */
+.room { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.room.is-live { border-color: var(--cyan); }
+.room-head { display: flex; align-items: center; gap: 8px; }
+.room-title { font-size: 15px; letter-spacing: .04em; }
+.room-sub { font-size: 12px; color: var(--steel); letter-spacing: .05em; margin-top: 4px; }
+.room-join { display: flex; gap: 8px; }
+.room-code-input { font: 700 18px "Barlow Condensed", sans-serif; letter-spacing: .25em; text-transform: uppercase; }
+.room-code { display: flex; gap: 6px; }
+.room-code span {
+  flex: 1; display: grid; place-items: center; height: 46px; border-radius: var(--radius-s);
+  background: var(--ow-navy); color: #fff; font: 700 28px "Barlow Condensed", sans-serif;
+  animation: owc-code .4s var(--ease-out) both;
+}
+.room-code span:nth-child(2) { animation-delay: .04s; } .room-code span:nth-child(3) { animation-delay: .08s; }
+.room-code span:nth-child(4) { animation-delay: .12s; } .room-code span:nth-child(5) { animation-delay: .16s; }
+.room-code span:nth-child(6) { animation-delay: .2s; }
+@keyframes owc-code { from { opacity: 0; transform: translateY(8px) skewX(-10deg); } }
+.room-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--steel); }
+.room-dot.status-live { background: var(--good); box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 60%, transparent); animation: owc-live 2s infinite; }
+.room-dot.status-offline { background: var(--bad); }
+@keyframes owc-live { 70% { box-shadow: 0 0 0 8px transparent; } }
+.room-people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.room-people li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.room-swatch { width: 14px; height: 14px; border-radius: 50%; flex: none; transition: box-shadow .15s; }
+.room-people li.is-speaking .room-swatch { box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 70%, transparent); }
+.room-name { font-weight: 600; }
+.room-mic { width: 16px; height: 16px; fill: var(--good); }
+.room-error { color: var(--bad); margin: 0; }
+.room-status { color: var(--orange-deep); margin: 0; }
+.room p { margin: 0; }

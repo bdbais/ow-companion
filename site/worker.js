@@ -1,4 +1,7 @@
 import { handleProxy } from "./proxy.js";
+import { BoardRoom, handleRoom } from "./room.js";
+
+export { BoardRoom };
 
 /**
  * owcompanion.bais.info — il sito vetrina.
@@ -27,6 +30,7 @@ export default {
 
     // L'app web: i dati che il browser non può chiedere da sé (tassi del meta, immagini
     // dell'officina), solo verso indirizzi fissi. Vedi proxy.js.
+    if (url.pathname === "/app/api/room" || url.pathname.startsWith("/app/api/room/")) return handleRoom(request, env);
     if (url.pathname.startsWith("/app/api/")) return handleProxy(request, env, ctx);
     if (url.pathname === "/app") return Response.redirect(`${url.origin}/app/`, 301);
 

@@ -99,6 +99,9 @@ try {
   // Outside a git checkout: the published copy will simply always look newer.
 }
 fs.writeFileSync(path.join(data, "version.json"), JSON.stringify({ version }));
+const { execSync } = await import("node:child_process");
+const execSyncSafe = (cmd) => execSync(cmd, { cwd: path.resolve(web, ".."), encoding: "utf8" }).trim();
+
 // The About screen's "what it cost to build" figures, the same numbers the APK carries
 // (dataset/development.properties, written by tools/count_tokens.py), and the app version.
 const props = {};
@@ -115,6 +118,14 @@ fs.writeFileSync(
   path.join(web, "src/build-info.json"),
   JSON.stringify({
     versionName: gradle.match(/versionName = "([^"]+)"/)?.[1] ?? "",
+    // Which build of the page a feedback report came from.
+    commit: (() => {
+      try {
+        return execSyncSafe("git rev-parse --short HEAD");
+      } catch {
+        return "";
+      }
+    })(),
     tokens: Number(props.tokens) || 0,
     tokensOutput: Number(props.tokensOutput) || 0,
     tokensCacheRead: Number(props.tokensCacheRead) || 0,
