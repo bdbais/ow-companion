@@ -22984,24 +22984,24 @@
    "heroNumber": 32,
    "perks": [
     {
-     "name": "Focused Rush",
-     "tier": "minor",
-     "description": "Focused Beam's range is increase by 6 meters and movement speed is increase by 20% when active."
-    },
-    {
      "name": "Partial Scan",
      "tier": "minor",
      "description": "Duplicate starts with 30% of its ultimate charge."
     },
     {
+     "name": "Aerial Munitions",
+     "tier": "minor",
+     "description": "Echo has infinite ammo during Flight."
+    },
+    {
+     "name": "Focused Rush",
+     "tier": "major",
+     "description": "Focused Beam's range is increase by 8 meters and movement speed is increase by 25% when active."
+    },
+    {
      "name": "Full Salvo",
      "tier": "major",
      "description": "Sticky Bombs fires 2 additional projectiles."
-    },
-    {
-     "name": "High Beams",
-     "tier": "major",
-     "description": "Focusing Beam eliminations reset Flight's cooldown."
     }
    ],
    "patches": [
