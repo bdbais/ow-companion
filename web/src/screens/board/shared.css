@@ -1,0 +1,58 @@
+/* Pieces the board and the comic workshop share: icon buttons, dialogs, the busy spinner. */
+
+
+.glyph { flex: none; }
+
+.icon-btn {
+  display: inline-grid; place-items: center; flex: none;
+  width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: none; color: var(--text); cursor: pointer;
+}
+.icon-btn:hover:not(:disabled) { background: var(--raised); }
+.icon-btn:disabled { opacity: .38; cursor: default; }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; }
+
+.spinner {
+  width: 18px; height: 18px; flex: none; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--orange) 25%, transparent);
+  border-top-color: var(--orange);
+  animation: owc-spin .8s linear infinite;
+}
+@keyframes owc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2.4s; }
+}
+
+/* --- dialog ------------------------------------------------------------------------------ */
+.owc-dialog {
+  padding: 0; border: 1px solid var(--outline); border-radius: var(--radius-m);
+  background: var(--surface); color: var(--text);
+  width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 48px);
+}
+.owc-dialog::backdrop { background: rgb(5 8 12 / .62); }
+.owc-dialog__body { display: flex; flex-direction: column; max-height: inherit; }
+.owc-dialog__title {
+  margin: 0; padding: 20px 20px 4px;
+  font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: 24px; font-weight: 700;
+}
+.owc-dialog__content { padding: 4px 20px 12px; overflow: auto; }
+.owc-dialog__actions {
+  display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;
+  padding: 12px 20px 16px; border-top: 1px solid var(--outline);
+}
+@media (max-width: 640px) {
+  .owc-dialog--sheet {
+    margin: auto 0 0; width: 100vw; max-width: 100vw;
+    border-radius: var(--radius-m) var(--radius-m) 0 0; border-bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .owc-dialog[open] { animation: owc-rise .18s ease-out; }
+  @keyframes owc-rise { from { opacity: 0; transform: translateY(12px); } }
+}
+
+/* Lists of chips that scroll sideways on a phone instead of wrapping into a wall. */
+.board-chips { display: flex; gap: 6px; margin: 0; padding: 2px; list-style: none; flex-wrap: wrap; }
+.board-chips--scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; min-width: 0; flex: 1; }
+.board-chips li { flex: none; }

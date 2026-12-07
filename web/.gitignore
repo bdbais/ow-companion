@@ -1,0 +1,9 @@
+node_modules/
+dist/
+public/heroes/
+public/maps/
+public/fonts/
+public/data/
+src/i18n/
+public/field.bin
+src/build-info.json

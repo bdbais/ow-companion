@@ -1,3 +1,5 @@
+import { handleProxy } from "./proxy.js";
+
 /**
  * owcompanion.bais.info — il sito vetrina.
  *
@@ -22,6 +24,11 @@ const CACHE_SECONDS = 3600;
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    // L'app web: i dati che il browser non può chiedere da sé (tassi del meta, immagini
+    // dell'officina), solo verso indirizzi fissi. Vedi proxy.js.
+    if (url.pathname.startsWith("/app/api/")) return handleProxy(request, env, ctx);
+    if (url.pathname === "/app") return Response.redirect(`${url.origin}/app/`, 301);
 
     if (url.pathname === "/apk" || url.pathname === "/apk/") {
       const release = await latest(ctx);

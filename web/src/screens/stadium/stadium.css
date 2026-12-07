@@ -1,0 +1,126 @@
+/* The Armory, in the app's Overwatch 2 look. Phones: one column, as on Android. Wide screens:
+   the hero, numbers and saved builds stay in view on the left while the items scroll. */
+
+.stadium { --hero: var(--cyan); --sticky-top: var(--header); padding-bottom: 24px; }
+.stadium-side, .stadium-main { min-width: 0; }
+
+@media (min-width: 1000px) {
+  .stadium {
+    display: grid; grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.1fr);
+    align-items: start; max-width: 1320px; margin: 0 auto; gap: 0;
+  }
+  .stadium-side {
+    position: sticky; top: var(--sticky-top);
+    max-height: calc(100vh - var(--header)); max-height: calc(100dvh - var(--header)); overflow-y: auto;
+    background: var(--surface); border-inline-end: 1px solid var(--outline);
+  }
+  .stadium-main { padding-top: 8px; }
+  .stadium-heroes { flex-wrap: wrap; overflow: visible; }
+}
+
+.stadium-top { padding: 10px 0 6px; background: var(--surface); border-bottom: 1px solid var(--outline); }
+.stadium-heroes { display: flex; gap: 6px; padding: 0 12px 6px; overflow-x: auto; scrollbar-width: thin; }
+.stadium-heroes .chip { flex: none; height: 30px; padding: 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+.stadium-cats .chip { text-transform: uppercase; letter-spacing: .04em; font-size: 12px; }
+.stadium-budget { display: flex; align-items: center; gap: 12px; padding: 6px 12px; }
+.stadium-spent {
+  flex: none; width: 150px; font: 600 12px "Barlow", sans-serif; text-transform: uppercase; letter-spacing: .03em;
+  font-variant-numeric: tabular-nums;
+}
+.stadium-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 12px 4px; }
+
+.text-btn {
+  min-height: 36px; padding: 0 14px; border: 1px solid var(--outline); border-radius: var(--radius-s);
+  background: var(--surface); cursor: pointer; color: var(--cyan);
+  font: 600 13px "Barlow", sans-serif; text-transform: uppercase; letter-spacing: .04em;
+}
+.text-btn:hover { border-color: var(--cyan); }
+.text-btn.primary { background: var(--ow-orange); border-color: var(--ow-orange); color: var(--on-accent); }
+.text-btn.primary:hover { filter: brightness(1.06); }
+.text-btn.small { min-height: 30px; font-size: 11px; padding: 0 8px; border-color: transparent; background: none; }
+.text-btn.small:hover { border-color: var(--outline); }
+
+.stadium-stats { padding: 10px 12px; }
+.stadium-dps { display: flex; align-items: flex-end; flex-wrap: wrap; }
+.stadium-dps-value {
+  font: 700 44px/1 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--hero) 75%, var(--text));
+}
+.stadium-dps-unit { padding-bottom: 5px; font: 600 12px "Barlow", sans-serif; text-transform: uppercase; color: var(--steel); white-space: pre; }
+.stadium-dps-gain { padding-bottom: 4px; font: 700 18px "Barlow Condensed", sans-serif; color: var(--good); white-space: pre; }
+.spinner {
+  width: 14px; height: 14px; margin: 0 0 7px 10px; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--cyan) 30%, transparent); border-top-color: var(--cyan);
+  animation: stadium-spin .8s linear infinite;
+}
+@keyframes stadium-spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; border-color: var(--cyan); opacity: .6; } }
+
+.stadium-statrow { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: 8px; }
+.stat-chip { display: flex; flex-direction: column; }
+.stat-chip-value {
+  font: 700 22px/1.15 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--hero) 75%, var(--text));
+}
+.stat-chip-label { font: 600 10px/1.3 "Barlow", sans-serif; text-transform: uppercase; letter-spacing: .05em; color: var(--steel); }
+
+.stadium-section { padding: 8px 12px; }
+.stadium-h {
+  margin: 8px 0 6px; padding-inline-start: 10px; border-inline-start: 3px solid var(--hero);
+  font-size: 15px; letter-spacing: .05em;
+}
+
+.boosted { list-style: none; margin: 0; padding: 0; }
+.boosted li { display: flex; gap: 8px; padding: 3px 0; align-items: baseline; }
+.boosted-ability {
+  flex: none; width: 140px; font-weight: 600; color: color-mix(in srgb, var(--hero) 70%, var(--text));
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.boosted-items { font-size: 12px; color: var(--steel); }
+
+.saved-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.saved-head .stadium-h { margin: 8px 0; }
+.saved-naming { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.saved-name-field { flex: 1 1 180px; display: flex; flex-direction: column; gap: 2px; }
+.saved-name-field .small { font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }
+.stadium-none { margin: 4px 0; font-size: 13px; color: var(--steel); }
+.saved-list { list-style: none; margin: 0; padding: 0; }
+.saved {
+  display: flex; align-items: center; gap: 2px; margin: 4px 0; padding: 6px 6px 6px 10px;
+  border-radius: var(--radius-m); background: var(--bg); border: 1px solid var(--raised);
+}
+.saved-load {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 2px 0; text-align: start;
+  border: 0; background: none; color: var(--text); font: inherit; cursor: pointer;
+}
+.saved-load:hover .saved-name { color: var(--cyan); }
+.saved-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.saved-count { font-size: 12px; color: var(--steel); }
+
+.stadium-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.stadium-items { list-style: none; margin: 0; padding: 0 12px; }
+.item-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; margin: 4px 0; padding: 10px 12px;
+  border: 1px solid var(--outline); border-radius: var(--radius-m); cursor: pointer; text-align: start;
+  background: var(--surface); color: var(--text); font: inherit;
+}
+.item-row:hover { border-color: var(--cyan); }
+.item-row.selected {
+  border-color: var(--hero); box-shadow: inset 3px 0 0 var(--hero);
+  background: color-mix(in srgb, var(--hero) 14%, var(--surface));
+}
+[dir="rtl"] .item-row.selected { box-shadow: inset -3px 0 0 var(--hero); }
+.item-row.dim { cursor: default; }
+.item-row.dim:hover { border-color: var(--outline); }
+.item-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.item-name { font-weight: 500; }
+.item-row.selected .item-name { font-weight: 600; }
+.item-row.dim .item-name { color: color-mix(in srgb, var(--steel) 55%, transparent); }
+.item-buffs { font-size: 12px; color: var(--steel); }
+.item-meta { flex: none; display: flex; flex-direction: column; align-items: flex-end; }
+.item-cost { font: 700 18px "Barlow Condensed", sans-serif; color: var(--steel); font-variant-numeric: tabular-nums; }
+.item-row.selected .item-cost { color: var(--text); }
+.item-rarity { font: 600 10px "Barlow", sans-serif; text-transform: uppercase; letter-spacing: .05em; color: var(--steel); }
+
+.stadium-footer { margin: 0; padding: 12px; max-width: 72ch; font-size: 12px; line-height: 1.45; color: var(--steel); }

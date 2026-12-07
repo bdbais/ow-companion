@@ -39,3 +39,6 @@ site/node_modules/
 
 # Local scheduler log
 /tools/schedule/refresh-dataset.log
+
+# Built web app (node site/build.mjs)
+/site/statico/app/

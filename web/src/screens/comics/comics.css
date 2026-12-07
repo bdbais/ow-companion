@@ -1,0 +1,98 @@
+@import "../board/shared.css";
+
+/* The panel is paper in a dark app: the one bright object on the screen, on purpose. */
+.comics.screen { max-width: 1400px; padding-top: 12px; }
+.comics-modes { display: flex; gap: 6px; margin-bottom: 12px; }
+
+/* --- reading ----------------------------------------------------------------------------- */
+.comics-official { max-width: 68ch; }
+.comics-door { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.comics-door p { margin: 0; line-height: 1.5; }
+.comics-door__title { margin: 0; font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: 26px; font-weight: 700; }
+.comics-door__open { margin-top: 6px; text-decoration: none; }
+.comics-official__note { margin: 12px; line-height: 1.5; }
+
+/* --- workshop ---------------------------------------------------------------------------- */
+.comics-layout {
+  display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "name" "panels" "canvas" "selected" "add" "actions" "share" "cast" "saved";
+}
+.comics-side { display: contents; }
+.comics-name { grid-area: name; }
+.comics-panels { grid-area: panels; flex-wrap: nowrap; }
+.comics-canvas { grid-area: canvas; }
+.comics-selected { grid-area: selected; }
+.comics-add { grid-area: add; }
+.comics-actions { grid-area: actions; }
+.comics-share { grid-area: share; }
+.comics-cast { grid-area: cast; min-width: 0; }
+.comics-saved { grid-area: saved; }
+
+.comics-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.comics-busy { display: inline-flex; align-items: center; gap: 6px; }
+.comics-heading { margin: 0 0 6px; font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: 18px; font-weight: 600; }
+
+.comics-canvas {
+  display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: var(--radius-m);
+  background: #F6F1E4; touch-action: none; cursor: pointer;
+  box-shadow: 0 0 0 1px var(--outline);
+}
+.comics-canvas:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+.comics-selected { min-height: 44px; margin: 0; }
+p.comics-selected { display: flex; align-items: center; }
+.comics-line {
+  width: 100%; min-height: 64px; resize: vertical; padding: 10px 14px; border-radius: var(--radius-s);
+  border: 1px solid var(--outline); background: var(--surface); color: var(--text); font: inherit;
+}
+.comics-actor .portrait { flex: none; }
+.comics-actor__name { flex: 1; font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: 18px; font-weight: 600; min-width: 0; }
+
+.comics-cast__list { display: flex; gap: 6px; margin: 0; padding: 2px 2px 6px; list-style: none; overflow-x: auto; scrollbar-width: thin; }
+.comics-cast__hero {
+  display: block; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--raised); cursor: pointer; overflow: hidden;
+}
+.comics-cast__hero img { width: 100%; height: 100%; display: block; }
+.comics-cast__hero:hover { box-shadow: 0 0 0 2px var(--orange); }
+
+.comics-saved ul { margin: 0; padding: 0; list-style: none; }
+.comics-saved__row { display: flex; align-items: center; gap: 4px; }
+.comics-saved__open {
+  flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--radius-s);
+  background: none; color: var(--orange); font: 600 16px "Barlow", sans-serif; text-align: start;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+}
+.comics-saved__open:hover { background: var(--raised); }
+
+/* --- the picture sheet ------------------------------------------------------------------- */
+.comics-sheet__heading { margin: 14px 0 6px; font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: 18px; font-weight: 600; }
+.comics-sheet__choices { display: flex; gap: 6px; flex-wrap: wrap; }
+.comics-sheet__results { margin-top: 14px; }
+.comics-sheet__status { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.comics-sheet__ready { display: flex; gap: 8px; margin: 0; padding: 0 0 4px; list-style: none; overflow-x: auto; }
+.comics-candidate {
+  display: block; height: 120px; padding: 0; border: 0; border-radius: var(--radius-m); overflow: hidden;
+  background: var(--raised); cursor: pointer;
+}
+.comics-candidate--Figure { width: 120px; background: #F6F1E4; }
+.comics-candidate--Scene { width: 180px; }
+.comics-candidate img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.comics-candidate--Scene img { object-fit: cover; }
+.comics-candidate:hover, .comics-candidate:focus-visible { box-shadow: 0 0 0 3px var(--orange); }
+
+/* --- wide windows: the panel large on the left, the strip's controls in a column ----------- */
+@media (min-width: 1000px) {
+  .comics-layout {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-areas: "canvas side" "selected side" "add side";
+    grid-template-rows: auto auto 1fr;
+    column-gap: 20px; align-items: start;
+  }
+  .comics-side {
+    display: flex; flex-direction: column; gap: 12px; grid-area: side; min-width: 0;
+    padding: 14px; border: 1px solid var(--outline); border-radius: var(--radius-m); background: var(--surface);
+  }
+  .comics-cast__list { flex-wrap: wrap; overflow: visible; max-height: 36vh; overflow-y: auto; }
+  .comics-share .btn, .comics-actions .btn { flex: 1 1 auto; justify-content: center; }
+}

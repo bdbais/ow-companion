@@ -1,0 +1,77 @@
+/* Shared frame for the full-screen panels in common/. */
+.pane {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column;
+  padding: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom));
+  color: #fff; overscroll-behavior: contain;
+}
+.pane-mono {
+  font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  font-weight: 700; letter-spacing: 1px; line-height: 1.15; white-space: nowrap;
+}
+.pane-col { display: flex; flex-direction: column; min-width: 0; }
+.pane-row { display: flex; align-items: center; gap: 6px; }
+.pane-grow { flex: 1 1 0; min-width: 0; min-height: 0; }
+.pane-end { align-items: flex-end; }
+.pane-center { align-items: center; }
+.pane-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.pane-canvas:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.pane-text-btn {
+  background: none; border: 0; padding: 8px 10px; min-height: 40px; cursor: pointer;
+  border-radius: var(--radius-s); font: inherit;
+}
+.pane-text-btn:hover { background: rgba(255, 255, 255, .06); }
+.pane-sheet-back {
+  position: fixed; inset: 0; z-index: 110; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--ow-navy) 60%, transparent); padding: 16px;
+}
+.pane-sheet {
+  width: min(420px, 100%); max-height: 90vh; overflow: auto;
+  background: var(--surface); color: var(--text); border-radius: var(--radius-m); padding: 22px 22px 12px;
+  border: 1px solid var(--outline);
+}
+.pane-sheet-title { font-family: "Barlow Condensed", sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+.pane-sheet-body { display: flex; flex-direction: column; gap: 4px; }
+.pane-sheet-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.pane-sheet-actions button {
+  background: none; border: 0; color: var(--orange); font: 600 15px "Barlow", sans-serif;
+  padding: 10px 12px; border-radius: var(--radius-m); cursor: pointer;
+}
+.pane-sheet-actions button { text-transform: uppercase; letter-spacing: .04em; }
+.pane-sheet-actions button:hover { background: var(--raised); }
+
+/* The door. */
+.pane-door { align-items: center; justify-content: center; padding: 16px; }
+.pane-door canvas { width: min(100%, 52vh); aspect-ratio: 1; flex: none; }
+.pane button { text-transform: none; }
+.pane-door .pane-knob {
+  min-width: 64px; min-height: 48px; border: 0; border-radius: var(--radius-m); cursor: pointer;
+  font: 700 24px ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* The cabinet. */
+.pane-cabinet-wide { flex-direction: row; align-items: center; }
+.pane-trigger {
+  position: relative; overflow: hidden; height: 44px; width: 100%;
+  border: 0; border-radius: var(--radius-s); cursor: pointer; display: grid; place-items: center;
+  touch-action: none; user-select: none; -webkit-user-select: none; padding: 0 6px;
+}
+.pane-trigger .pane-fill { position: absolute; inset: 0 auto 0 0; }
+.pane-trigger .pane-mono { position: relative; }
+.pane-stick { position: relative; width: 100%; aspect-ratio: 1; max-height: 100%; border-radius: 50%; touch-action: none; }
+.pane-stick canvas { width: 100%; height: 100%; display: block; }
+.pane-pad { height: 150px; display: flex; align-items: center; gap: 8px; }
+.pane-pad > * { flex: 1 1 0; min-width: 0; }
+.pane-pad .pane-stick-box { height: 100%; display: grid; place-items: center; }
+.pane-slot {
+  width: 44px; height: 44px; border-radius: var(--radius-s); display: grid; place-items: center; border: 0; cursor: pointer;
+}
+
+/* The segments. */
+.pane-wheel { display: block; width: min(100%, 46vh); margin-inline: auto; aspect-ratio: 1; margin-top: 12px; touch-action: manipulation; }
+.pane-progress { flex: 1; height: 4px; border-radius: var(--radius-s); background: var(--raised); overflow: hidden; }
+.pane-progress > div { height: 100%; background: var(--orange); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pane-progress > div { transition: none; }
+}

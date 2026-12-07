@@ -1,0 +1,109 @@
+/* The damage chart. Full-bleed: the timeline wants every pixel the window has. */
+.chart-screen {
+  --chart-label: 176px;
+  display: flex;
+  height: calc(100vh - var(--header));
+  height: calc(100dvh - var(--header));
+  min-height: 0;
+  overflow: hidden;
+}
+@media (max-width: 760px) {
+  .chart-screen { height: calc(100dvh - 48px - 66px - env(safe-area-inset-bottom)); }
+}
+.chart-screen.narrow { flex-direction: column; }
+
+/* Controls */
+.chart-controls { background: var(--surface); min-height: 0; }
+.chart-screen.wide .chart-controls {
+  flex: 0 0 320px; overflow-y: auto; border-inline-end: 1px solid var(--outline);
+}
+.chart-screen.narrow .chart-controls {
+  flex: 0 1 auto; max-height: 62%; overflow-y: auto; border-bottom: 1px solid var(--outline);
+}
+.chart-panel { padding: 8px 12px 14px; }
+.chart-aim-row { display: flex; align-items: center; gap: 12px; }
+.aim-target { flex: none; cursor: crosshair; touch-action: none; border-radius: var(--radius-s); }
+.chart-aim-side { flex: 1; min-width: 0; }
+.chart-distance-row { display: flex; align-items: center; min-height: 40px; }
+.chart-distance {
+  flex: 1; font: 600 13px/1.2 "Barlow", sans-serif; text-transform: uppercase; letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+.chart-distance.short { flex: 0 0 44px; }
+.chart-slider { display: block; margin: 6px 0; }
+.chart-slider.compact { flex: 1; margin: 0; min-width: 0; }
+.chart-summary {
+  font-size: 12px; color: var(--steel); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.icon-btn {
+  display: grid; place-items: center; width: 40px; height: 40px; flex: none;
+  border: 0; border-radius: var(--radius-s); background: none; color: var(--text); cursor: pointer;
+}
+.icon-btn:hover { background: var(--raised); }
+
+.chart-energy { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; color: var(--steel); }
+.chart-energy span { flex: 0 0 130px; font-variant-numeric: tabular-nums; }
+
+.chart-section { margin-top: 2px; }
+.chart-section-head {
+  display: flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 4px; margin-left: -4px;
+  border: 0; border-radius: var(--radius-s); background: none; color: var(--cyan); cursor: pointer;
+  font: 600 12px "Barlow", sans-serif; text-transform: uppercase; letter-spacing: .04em; text-align: start;
+}
+.chart-section-head:hover { background: var(--raised); }
+.chart-section-summary { color: var(--steel); font-weight: 500; white-space: pre; }
+.chart-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 6px; }
+.chart-chips .chip { height: 30px; padding: 0 12px; }
+.chart-perks-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--steel); max-width: 62ch; }
+
+.chart-collapsed { display: flex; align-items: center; gap: 8px; padding: 2px 4px 2px 12px; }
+.chart-collapsed-summary {
+  font-size: 12px; color: var(--steel); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40%;
+}
+
+/* Chart body */
+.chart-body { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.chart-loading { flex: 1; display: grid; place-items: center; }
+.spinner {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 4px solid color-mix(in srgb, var(--orange) 25%, transparent); border-top-color: var(--orange);
+  animation: chart-spin .9s linear infinite;
+}
+@keyframes chart-spin { to { transform: rotate(360deg); } }
+
+.chart-scroll {
+  flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain;
+  /* Our own pinch zoom, not the page's. */
+  touch-action: pan-x pan-y;
+}
+.chart-scroll:focus-visible { outline-offset: -2px; }
+.chart-content { position: relative; }
+
+.chart-axis {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-end;
+  background: var(--bg); color: var(--steel);
+}
+.chart-axis-label { font: 600 11px "Barlow", sans-serif; text-transform: uppercase; letter-spacing: .04em; padding-bottom: 2px; }
+.chart-axis-ticks { display: block; font: 9px "Barlow", sans-serif; }
+
+.chart-row { display: flex; align-items: center; border-bottom: 1px solid var(--raised); content-visibility: auto; contain-intrinsic-size: auto 50px; }
+.chart-label {
+  position: sticky; left: 0; z-index: 1; flex: 0 0 var(--chart-label); width: var(--chart-label);
+  align-self: stretch; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 8px; background: var(--bg); min-width: 0;
+}
+.chart-label-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.chart-face { flex: none; width: 24px; height: 24px; border-radius: 50%; overflow: hidden; }
+.chart-face img { width: 24px; height: 24px; object-fit: cover; }
+.chart-hero {
+  flex: 1; min-width: 0; font: 600 13px/1.2 "Barlow", sans-serif; text-transform: uppercase; letter-spacing: .02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.chart-hero.dim { color: var(--steel); }
+.chart-dps { font: 700 16px/1.2 "Barlow Condensed", sans-serif; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chart-dps.out { font: 600 11px/1.2 "Barlow", sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+.chart-weapon, .chart-perk { font-size: 12px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chart-weapon { color: var(--steel); }
+.chart-timeline { flex: none; align-self: center; overflow: hidden; }
+.chart-timeline svg { display: block; overflow: visible; }

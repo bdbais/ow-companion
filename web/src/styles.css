@@ -1,0 +1,260 @@
+/* Overwatch 2's own look, read off overwatch.blizzard.com: the deep "Overwatch blue"
+   (#004DA7) with a navy header (#001845), white cards with navy type (#1D253A), the light
+   blue accent (#0E86CA), orange kept for the one action that matters, near-square corners,
+   and labels set in semibold capitals. Blizzard's typeface (Config) is theirs, so Barlow
+   stands in: the same upright, slightly technical grotesque. The dark variant follows the
+   game client's navy panels (#121524 / #242A42 / #353E62). No Blizzard asset is used. */
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("/app/fonts/barlow_condensed_medium.ttf") format("truetype"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url("/app/fonts/barlow_condensed_semibold.ttf") format("truetype"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("/app/fonts/barlow_condensed_bold.ttf") format("truetype"); }
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("/app/fonts/barlow_regular.ttf") format("truetype"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("/app/fonts/barlow_medium.ttf") format("truetype"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("/app/fonts/barlow_semibold.ttf") format("truetype"); }
+
+:root {
+  /* Fixed Overwatch colours, the same in both themes. */
+  --ow-blue: #004DA7;
+  --ow-blue-light: #0B6BD9;
+  --ow-navy: #001845;
+  --ow-orange: #F99E1A;
+
+  /* Roles every screen styles against. */
+  --orange: #F99E1A;
+  --orange-deep: #E0761B;
+  --cyan: #0E86CA;
+  --bg: #EEF2F8;
+  --surface: #FFFFFF;
+  --raised: #E2E9F3;
+  --steel: #56637C;
+  --text: #1D253A;
+  --outline: #C7D1E0;
+  --on-accent: #1D253A;
+  --good: #1E9E57;
+  --bad: #D6403A;
+  --radius-s: 2px;
+  --radius-m: 3px;
+  --rail: 92px;
+  --header: 56px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --orange: #F99E1A;
+    --orange-deep: #FFB54A;
+    --cyan: #3FB4F0;
+    --bg: #121524;
+    --surface: #242A42;
+    --raised: #353E62;
+    --steel: #A6B1CC;
+    --text: #F2F5FA;
+    --outline: #46507A;
+    --on-accent: #121524;
+    --good: #4CC97E;
+    --bad: #F0675F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --orange-deep: #FFB54A; --cyan: #3FB4F0; --bg: #121524; --surface: #242A42; --raised: #353E62;
+  --steel: #A6B1CC; --text: #F2F5FA; --outline: #46507A; --on-accent: #121524;
+  --good: #4CC97E; --bad: #F0675F; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 15px/1.5 "Barlow", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { margin: 0; font-family: "Barlow", system-ui, sans-serif; font-weight: 600; line-height: 1.15; text-transform: uppercase; letter-spacing: .01em; }
+.condensed, .stat { font-family: "Barlow Condensed", "Barlow", system-ui, sans-serif; }
+button { font-family: "Barlow", system-ui, sans-serif; }
+a { color: var(--cyan); }
+img { display: block; }
+:focus-visible { outline: 2px solid var(--ow-orange); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Shell: navy rail on wide screens, the phone's bottom bar on narrow ones, and the blue
+   band across the top that carries the section name, as on Blizzard's pages. */
+.shell { min-height: 100%; display: grid; grid-template-columns: var(--rail) 1fr; }
+.rail {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+  padding: 0 6px 12px; background: var(--ow-navy); color: #fff;
+}
+.brand { display: grid; place-items: center; height: var(--header); margin-bottom: 8px; }
+.brand svg { width: 34px; height: 34px; }
+.tab {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 9px 4px; border: 0; border-radius: var(--radius-s);
+  background: none; color: #A9B8D6; cursor: pointer; text-decoration: none;
+}
+.tab svg { width: 24px; height: 24px; fill: currentColor; }
+.tab-icon { display: grid; place-items: center; width: 52px; height: 30px; }
+.tab:hover { color: #fff; background: rgba(255, 255, 255, .06); }
+.tab[aria-current="page"] { color: #fff; background: rgba(255, 255, 255, .1); }
+.tab[aria-current="page"] .tab-icon { color: var(--ow-orange); }
+.tab[aria-current="page"]::before {
+  content: ""; position: absolute; inset-inline-start: -6px; top: 10px; bottom: 10px;
+  width: 4px; background: var(--ow-orange);
+}
+.tab-label { font: 600 11px/1.2 "Barlow", sans-serif; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+main { min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  position: sticky; top: 0; z-index: 15; height: var(--header);
+  display: flex; align-items: center; gap: 16px; padding: 0 24px;
+  background: linear-gradient(90deg, var(--ow-blue) 0%, var(--ow-blue-light) 100%); color: #fff;
+}
+.topbar h1 { font-size: 22px; font-weight: 700; letter-spacing: .03em; }
+.topbar .source { margin-inline-start: auto; font: 500 12px "Barlow", sans-serif; opacity: .85; }
+.screen { width: 100%; max-width: 1180px; margin: 0 auto; padding: 24px 24px 48px; }
+
+@media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .rail {
+    position: fixed; inset: auto 0 0 0; top: auto; height: auto; z-index: 20;
+    flex-direction: row; justify-content: space-between; gap: 0;
+    padding: 4px 2px calc(4px + env(safe-area-inset-bottom));
+  }
+  .brand { display: none; }
+  .tab { flex: 1; padding: 5px 0; min-width: 0; }
+  .tab[aria-current="page"]::before { inset: 0 18% auto; width: auto; height: 3px; top: 0; bottom: auto; }
+  .tab-icon { width: 36px; height: 26px; }
+  .tab-label { font-size: 10px; }
+  .topbar { padding: 0 16px; height: 48px; }
+  .topbar h1 { font-size: 19px; }
+  .screen { padding: 16px 16px 32px; }
+}
+
+/* Shared pieces the screens use. */
+.title { font-size: clamp(26px, 3.6vw, 38px); font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+.subtle { color: var(--steel); }
+.small { font-size: 13px; }
+.panel {
+  background: var(--surface); border: 1px solid var(--outline); border-radius: var(--radius-m);
+  padding: 16px; box-shadow: 0 1px 0 rgba(0, 24, 69, .06);
+}
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px;
+  border: 1px solid var(--outline); border-radius: var(--radius-s); background: var(--surface); color: var(--text);
+  font: 600 12px "Barlow", sans-serif; text-transform: uppercase; letter-spacing: .04em; cursor: pointer;
+}
+.chip:hover { border-color: var(--cyan); }
+.chip[aria-pressed="true"] { background: var(--ow-navy); border-color: var(--ow-navy); color: #fff; }
+/* On the client's navy panels the selected tab is the light one, as in the game menus. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+}
+:root[data-theme="dark"] .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 22px;
+  border: 0; border-radius: var(--radius-s); background: var(--ow-orange); color: #1D253A;
+  font: 700 14px "Barlow", sans-serif; text-transform: uppercase; letter-spacing: .05em; cursor: pointer; text-decoration: none;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn.ghost { background: transparent; color: var(--cyan); border: 1px solid currentColor; }
+.btn:disabled { opacity: .5; cursor: default; }
+input[type="search"], input[type="text"], select, textarea {
+  width: 100%; min-height: 44px; padding: 10px 14px; border-radius: var(--radius-s);
+  border: 1px solid var(--outline); background: var(--surface); color: var(--text); font: inherit;
+}
+select { font-weight: 600; text-transform: uppercase; font-size: 14px; }
+input[type="range"] { accent-color: var(--ow-orange); width: 100%; }
+.stat { font-size: 30px; font-weight: 700; line-height: 1; }
+.portrait { border-radius: 50%; object-fit: cover; background: var(--raised); }
+.loading { display: grid; place-items: center; min-height: 50vh; color: var(--steel); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.banner {
+  display: flex; gap: 12px; align-items: center; padding: 8px 16px;
+  background: var(--ow-orange); color: #1D253A; font-size: 14px;
+}
+.banner .btn { background: var(--ow-navy); color: #fff; min-height: 32px; }
+
+/* ---- Motion -------------------------------------------------------------------------
+   The game's menus move in one way: things slide in on a slant and settle, highlights sweep
+   across, nothing bounces. Every effect here answers a change (a new section, a hover, a
+   press, a wait). All of it is off under prefers-reduced-motion, by the rule near the top. */
+:root { --ease-out: cubic-bezier(.2, .8, .2, 1); }
+
+/* Page load: the rail's tabs arrive one after another, once. */
+.rail .tab { animation: owc-rail-in .5s var(--ease-out) both; }
+.rail .tab:nth-of-type(1) { animation-delay: .05s; }
+.rail .tab:nth-of-type(2) { animation-delay: .09s; }
+.rail .tab:nth-of-type(3) { animation-delay: .13s; }
+.rail .tab:nth-of-type(4) { animation-delay: .17s; }
+.rail .tab:nth-of-type(5) { animation-delay: .21s; }
+.rail .tab:nth-of-type(6) { animation-delay: .25s; }
+.rail .tab:nth-of-type(7) { animation-delay: .29s; }
+.rail .tab:nth-of-type(8) { animation-delay: .33s; }
+@keyframes owc-rail-in { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) {
+  @keyframes owc-rail-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
+
+/* The selected tab's orange bar grows into place; the icon gives a short nudge. */
+.tab { transition: color .18s, background-color .18s; }
+.tab[aria-current="page"]::before { animation: owc-bar .28s var(--ease-out) both; transform-origin: center; }
+@keyframes owc-bar { from { transform: scaleY(0); } to { transform: none; } }
+@media (max-width: 760px) { @keyframes owc-bar { from { transform: scaleX(0); } to { transform: none; } } }
+.tab[aria-current="page"] .tab-icon svg { animation: owc-nudge .35s var(--ease-out); }
+@keyframes owc-nudge { 40% { transform: translateY(-3px) scale(1.12); } }
+
+/* Section change: the title wipes in on a slant, the screen slides up behind it. */
+.topbar { overflow: hidden; }
+.topbar::after {
+  content: ""; position: absolute; inset: 0 auto 0 -40%; width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .18), transparent);
+  transform: skewX(-20deg); animation: owc-sheen 6s ease-in-out infinite; pointer-events: none;
+}
+@keyframes owc-sheen { 0%, 70% { left: -40%; } 100% { left: 130%; } }
+.topbar-title { animation: owc-title .45s var(--ease-out) both; }
+@keyframes owc-title {
+  from { opacity: 0; transform: translateX(-24px) skewX(-12deg); clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+.screen-enter { animation: owc-screen .4s var(--ease-out) both; }
+@keyframes owc-screen { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Primary buttons: a light sweep on hover and a short press. */
+.btn { position: relative; overflow: hidden; transition: transform .12s, filter .18s, box-shadow .18s; }
+.btn::after {
+  content: ""; position: absolute; inset: 0 auto 0 -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: skewX(-20deg); transition: left .5s var(--ease-out); pointer-events: none;
+}
+.btn:hover::after { left: 120%; }
+.btn:hover { box-shadow: 0 4px 14px rgba(249, 158, 26, .35); }
+.btn.ghost:hover { box-shadow: none; background: color-mix(in srgb, var(--cyan) 10%, transparent); }
+.btn:active, .chip:active { transform: scale(.97); }
+
+/* Chips and cards answer the pointer. */
+.chip { transition: background-color .18s, border-color .18s, color .18s, transform .12s; }
+.panel { transition: box-shadow .2s, transform .2s, border-color .2s; }
+a.panel:hover, button.panel:hover, .panel.clickable:hover {
+  transform: translateY(-2px); border-color: var(--cyan);
+  box-shadow: 0 8px 22px rgba(0, 24, 69, .14);
+}
+img.portrait { transition: transform .25s var(--ease-out), box-shadow .25s; }
+a:hover > img.portrait, button:hover > img.portrait, img.portrait:hover {
+  transform: scale(1.06); box-shadow: 0 0 0 2px var(--ow-orange);
+}
+
+/* Waiting: the emblem ring turns and its arrow pulses. */
+.spinner { width: 54px; height: 54px; }
+.spinner circle {
+  fill: none; stroke: var(--ow-orange); stroke-width: 5; stroke-linecap: round;
+  stroke-dasharray: 90 30; transform-origin: center; animation: owc-spin 1s linear infinite;
+}
+.spinner path { fill: var(--ow-orange); transform-origin: 24px 22px; animation: owc-pulse 1s ease-in-out infinite; }
+@keyframes owc-spin { to { transform: rotate(360deg); } }
+@keyframes owc-pulse { 50% { transform: scale(.82); opacity: .7; } }
+
+/* Numbers that change get a brief highlight; screens opt in with .flash on update. */
+.stat.flash { animation: owc-flash .6s var(--ease-out); }
+@keyframes owc-flash { 0% { color: var(--ow-orange); transform: scale(1.08); } 100% { transform: none; } }

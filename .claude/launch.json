@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "owc-web",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--prefix", "web", "vite", "web", "--port", "5174", "--strictPort"],
+      "port": 5174,
+      "url": "http://localhost:5174"
+    }
+  ]
+}

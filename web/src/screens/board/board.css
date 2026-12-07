@@ -1,0 +1,137 @@
+@import "./shared.css";
+
+/* The board is the point of the tab: everything else is quiet chrome around it. */
+.board.screen { max-width: 1480px; padding-top: 12px; }
+
+.board-layout {
+  display: grid; gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "saved" "frames" "caption" "surface" "tools" "actions" "heroes";
+}
+/* On a phone the side column dissolves so its parts sit where Android puts them. */
+.board-side { display: contents; }
+.board-saved { grid-area: saved; gap: 6px; }
+.board-frames { grid-area: frames; }
+.board-caption { grid-area: caption; }
+.board-surface { grid-area: surface; }
+.board-tools { grid-area: tools; }
+.board-actions { grid-area: actions; }
+.board-heroes { grid-area: heroes; min-width: 0; }
+
+.board-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.board-name { flex-wrap: nowrap; }
+.board-name input { flex: 1; min-width: 0; }
+.board-frames { flex-wrap: nowrap; }
+.board-spacer { flex: 1; }
+.board-divider { width: 1px; height: 24px; background: var(--outline); margin: 0 4px; }
+.board-busy { display: inline-flex; align-items: center; gap: 6px; }
+
+.side-chip.side-Ours[aria-pressed="true"] { color: #0E86CA; border-color: #0E86CA; background: color-mix(in srgb, #0E86CA 18%, transparent); }
+.side-chip.side-Theirs[aria-pressed="true"] { color: #D6403A; border-color: #D6403A; background: color-mix(in srgb, #D6403A 18%, transparent); }
+
+.saved-chip { display: inline-flex; align-items: center; }
+.saved-chip .chip { border-start-end-radius: 0; border-end-end-radius: 0; }
+.saved-chip__remove {
+  display: grid; place-items: center; align-self: stretch; padding: 0 8px;
+  border: 1px solid var(--outline); border-inline-start: 0;
+  border-start-end-radius: var(--radius-s); border-end-end-radius: var(--radius-s);
+  background: none; color: var(--steel); cursor: pointer;
+}
+.saved-chip__remove:hover { color: var(--text); background: var(--raised); }
+
+/* --- the surface ------------------------------------------------------------------------- */
+.board-surface {
+  position: relative; overflow: hidden; border-radius: var(--radius-m);
+  background: var(--raised);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  /* Upright phone: take the height, as Android's board does with weight(1f). */
+  /* What is left after the controls above and below it and the bottom navigation bar. */
+  height: max(260px, calc(100dvh - 505px));
+}
+.is-landscape .board-surface { height: auto; aspect-ratio: 16 / 9; }
+.board-surface.tool-Arrow { cursor: crosshair; }
+.board-layer { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+.board-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.board-grid, .board-arrows { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.board-grid line { stroke: var(--steel); stroke-opacity: .18; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.board-arrows path { fill: none; stroke-linecap: round; }
+
+.board-token {
+  position: absolute; padding: 0; border-style: solid; border-radius: 50%;
+  overflow: hidden; background: var(--surface); cursor: grab; touch-action: none;
+}
+.board-token:active { cursor: grabbing; }
+.tool-Arrow .board-token { cursor: crosshair; }
+.board-token img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.board-token:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+
+.board-fit {
+  position: absolute; top: 8px; inset-inline-end: 8px;
+  min-height: 36px; padding: 6px 14px; border: 0; border-radius: var(--radius-s);
+  background: color-mix(in srgb, var(--surface) 85%, transparent); color: var(--orange);
+  font: 600 15px "Barlow Condensed", "Barlow", sans-serif; letter-spacing: .02em; cursor: pointer;
+}
+
+/* --- heroes ------------------------------------------------------------------------------ */
+.board-heroes p { margin: 0 0 4px; }
+.hero-strip {
+  display: flex; gap: 6px; margin: 0; padding: 2px 2px 6px; list-style: none;
+  overflow-x: auto; scrollbar-width: thin;
+}
+.hero-pick {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  width: 52px; padding: 2px; border: 0; border-radius: var(--radius-s);
+  background: none; color: var(--text); cursor: pointer;
+}
+.hero-pick .portrait { width: 40px; height: 40px; border: 2px solid; }
+.hero-pick__name {
+  width: 48px; font-size: 11px; line-height: 14px; text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hero-pick:hover:not(:disabled) { background: var(--raised); }
+.hero-pick:disabled { cursor: default; color: var(--steel); }
+.hero-pick:disabled .portrait { filter: grayscale(1); opacity: .45; }
+
+/* --- map picker -------------------------------------------------------------------------- */
+.board-map-note { margin: 0 0 10px; }
+.board-map-grid {
+  display: grid; gap: 8px; margin: 0; padding: 0 0 4px; list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+.board-map-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: var(--radius-m); background: color-mix(in srgb, var(--raised) 60%, transparent);
+}
+.board-map-pick {
+  display: flex; flex-direction: column; padding: 0; border: 0; background: none;
+  color: var(--text); text-align: start; cursor: pointer;
+}
+.board-map-pick img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--raised); }
+.board-map-pick:hover img { filter: brightness(1.1); }
+.board-map-name {
+  padding: 4px 8px 0; font: 600 16px "Barlow Condensed", "Barlow", sans-serif;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.board-map-meta { padding: 0 8px 8px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.board-map-guide { color: var(--orange); }
+
+/* --- wide windows: the board large on the left, the plan's controls in a column ----------- */
+@media (min-width: 1000px) {
+  .board-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-areas: "surface side" "tools side" "actions side";
+    grid-template-rows: auto auto 1fr;
+    column-gap: 20px;
+  }
+  .board-side {
+    display: flex; flex-direction: column; gap: 12px; grid-area: side; min-width: 0;
+    padding: 14px; border: 1px solid var(--outline); border-radius: var(--radius-m); background: var(--surface);
+    align-self: start;
+  }
+  .board-surface { height: auto; aspect-ratio: 16 / 9; }
+  /* There is room for the whole roster at once. */
+  .hero-strip { flex-wrap: wrap; overflow: visible; max-height: 46vh; overflow-y: auto; }
+}
+
+/* Bottom-right corner of the board, above the tokens' layer. */
+.board-lock { position: absolute; right: 8px; bottom: 8px; z-index: 3; }

@@ -1,0 +1,21 @@
+{
+  "name": "ow-companion-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-data": "node scripts/prepare.mjs && node scripts/copy-field.mjs",
+    "dev": "npm run prepare-data && vite",
+    "build": "npm run prepare-data && tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@preact/signals": "^2.11.4",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
