@@ -96,7 +96,7 @@
    "unrankable": true,
    "detail": "5 (per drone)",
    "duration": 6.0,
-   "radius": 12.0,
+   "radius": 10.0,
    "description": "Launch a swarm of drones that reduces enemy maximum health and grants allies overhealth."
   },
   {

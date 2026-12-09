@@ -473,7 +473,7 @@
     ]
    },
    "spread": {
-    "angle": 1.75
+    "angle": 1.6
    },
    "velocity": null,
    "fireRate": 7.813,
@@ -498,8 +498,8 @@
    ],
    "damage": {
     "dpshot": [
-     55.0,
-     17.0
+     60.0,
+     18.0
     ],
     "falloff": [
      30.0,
@@ -597,10 +597,10 @@
    "fireRate": 3.0,
    "shotTime": 0.3333333333333333,
    "ammo": 4.0,
-   "reloadTime": 1.6,
+   "reloadTime": 2.0,
    "critFactor": 2.0,
    "dpsPeriodBase": 0.3333333333333333,
-   "dpsPeriodAdd": 0.4,
+   "dpsPeriodAdd": 0.5,
    "complete": true
   },
   {
@@ -918,8 +918,8 @@
    ],
    "damage": {
     "dpshot": [
-     7.5,
-     2.25
+     7.0,
+     2.1
     ],
     "falloff": [
      15.0,
@@ -1770,8 +1770,8 @@
    ],
    "damage": {
     "dpshot": [
-     35.0,
-     10.5
+     38.0,
+     11.4
     ],
     "falloff": [
      20.0,

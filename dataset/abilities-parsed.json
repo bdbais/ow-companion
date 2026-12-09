@@ -249,7 +249,7 @@
    "kind": "ability",
    "damage": 70.0,
    "damagePerSecond": null,
-   "cooldown": 6.0,
+   "cooldown": 5.0,
    "castTime": null,
    "lines": [
     "70"
@@ -1392,23 +1392,10 @@
    "kind": "ability",
    "damage": 100.0,
    "damagePerSecond": null,
-   "cooldown": 8.0,
+   "cooldown": 7.0,
    "castTime": 0.0,
    "lines": [
     "100 - 20"
-   ],
-   "uncertain": false
-  },
-  {
-   "hero": "Wrecking Ball",
-   "name": "Steamroller",
-   "kind": "perk",
-   "damage": 120.0,
-   "damagePerSecond": null,
-   "cooldown": null,
-   "castTime": null,
-   "lines": [
-    "120 (Tanks)"
    ],
    "uncertain": false
   },
@@ -1422,6 +1409,19 @@
    "castTime": null,
    "lines": [
     "150 - 20"
+   ],
+   "uncertain": false
+  },
+  {
+   "hero": "Wrecking Ball",
+   "name": "Steamroller",
+   "kind": "perk",
+   "damage": 135.0,
+   "damagePerSecond": null,
+   "cooldown": null,
+   "castTime": null,
+   "lines": [
+    "135 (Tanks)"
    ],
    "uncertain": false
   },

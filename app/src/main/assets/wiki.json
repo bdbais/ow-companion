@@ -85,7 +85,7 @@
     {
      "name": "Speed Serum",
      "tier": "minor",
-     "description": "Nano Boost grants a 30% movement speed boost to both Ana and her target."
+     "description": "Nano Boost grants a 25% movement speed boost to both Ana and her target."
     },
     {
      "name": "Local Anesthetic",
@@ -95,7 +95,7 @@
     {
      "name": "Headhunter",
      "tier": "major",
-     "description": "Biotic Rifle can crit enemies."
+     "description": "Biotic Rifle scoped shots can crit enemies."
     },
     {
      "name": "Biotic Bounce",
@@ -1618,7 +1618,7 @@
     {
      "name": "Short Fuse",
      "tier": "major",
-     "description": "Impacting an enemy with Inferno Rush reduces its cooldown by 1.5 seconds."
+     "description": "Impacting an enemy with Inferno Rush reduces its cooldown by 1 seconds."
     },
     {
      "name": "Hungering Blaze",
@@ -6266,7 +6266,7 @@
     {
      "name": "Inspiring Strike",
      "tier": "major",
-     "description": "Shield Bash grants 30% increased movement speed for 2 seconds. Inspire's healing is instant when activated by Shield Bash."
+     "description": "Shield Bash grants 25% increased movement speed for 2 seconds. Inspire's healing is instant when activated by Shield Bash."
     },
     {
      "name": "Whiplash",
@@ -7867,7 +7867,7 @@
     {
      "name": "Giddy Up",
      "tier": "minor",
-     "description": "After using Combat Roll, Cassidy gains a 60% movement speed boost that decays over 1.5 seconds."
+     "description": "After using Combat Roll, Cassidy gains a 45% movement speed boost that decays over 2 seconds."
     },
     {
      "name": "Rollin' Round-Up",
@@ -9734,7 +9734,7 @@
      "description": "While Power Barrier is deployed, strike forward to damage and push enemies back.",
      "icon": "ability_dmon_3.png",
      "damage": 70.0,
-     "cooldown": 6.0,
+     "cooldown": 5.0,
      "castTime": null,
      "damageLines": [
       "70"
@@ -10034,7 +10034,7 @@
     {
      "name": "Transfusion",
      "tier": "major",
-     "description": "Reduce Infuse's cooldown from damage and healing dealt."
+     "description": "Reduce Infuse's cooldown from damage dealt."
     },
     {
      "name": "Cost of Life",
@@ -10390,7 +10390,7 @@
    "color": "#815049",
    "role": "tank",
    "subrole": "initiator",
-   "description": "Doomfist was the calculating leader of Talon, a terrorist organization and paramilitary force that works in direct opposition to Overwatch.",
+   "description": "Doomfist is the calculating leader of Talon, a terrorist organization and paramilitary force that works in direct opposition to Overwatch.",
    "location": "Oyo, Nigeria (formerly), Rome, Italy",
    "age": 47,
    "birthday": "May 25",
@@ -12569,7 +12569,7 @@
     {
      "name": "Extended Boosters",
      "tier": "minor",
-     "description": "Hitting an enemy with Boosters deals 40% increased damage and extends the duration by 0.5 seconds."
+     "description": "Hitting an enemy with Boosters deals 40% increased damage and extends the duration by 0.4 seconds."
     },
     {
      "name": "Shield System",
@@ -14647,7 +14647,7 @@
     {
      "name": "Focused Rush",
      "tier": "major",
-     "description": "Focused Beam's range is increase by 8 meters and movement speed is increase by 25% when active."
+     "description": "Focused Beam's range is increase by 8 meters and movement speed is increase by 20% when active."
     },
     {
      "name": "Full Salvo",
@@ -15726,7 +15726,7 @@
     {
      "name": "Enhanced Agility",
      "tier": "minor",
-     "description": "Siphon Blaster's movement speed bonus is increased by 20% while not firing."
+     "description": "Siphon Blaster's movement speed bonus is increased by 15% while not firing."
     },
     {
      "name": "Heat Sink",
@@ -21095,7 +21095,7 @@
     {
      "name": "Ulterior Motive",
      "tier": "minor",
-     "description": "15% of Biotic Pawjectiles healing is converted into fuel."
+     "description": "12% of Biotic Pawjectiles healing is converted into fuel."
     },
     {
      "name": "Transport Shielding",
@@ -25962,7 +25962,7 @@
     {
      "name": "Foxtrot",
      "tier": "major",
-     "description": "Protection Suzu grants allies 30% increased movement speed for 4 seconds."
+     "description": "Protection Suzu grants allies 25% increased movement speed for 4 seconds."
     }
    ],
    "patches": [
@@ -27171,7 +27171,7 @@
     {
      "name": "Dashing Escape",
      "tier": "minor",
-     "description": "Rejuvenating Dash distance increased by 30%."
+     "description": "Rejuvenating Dash distance increased by 20%."
     },
     {
      "name": "Superbloom",
@@ -31789,7 +31789,7 @@
     {
      "name": "Skating Rink",
      "tier": "minor",
-     "description": "Allies within Blizzard gain 25% increased movement speed and heal for 50 health per second."
+     "description": "Allies within Blizzard gain 20% increased movement speed and heal for 50 health per second."
     },
     {
      "name": "Glacial Propulsion",
@@ -33271,7 +33271,7 @@
     {
      "name": "Winged Reach",
      "tier": "minor",
-     "description": "Guardian Angel's range is increased by 30%."
+     "description": "Guardian Angel's range is increased by 20%."
     },
     {
      "name": "Chain Boost",
@@ -34808,7 +34808,7 @@
     {
      "name": "Quickstep",
      "tier": "major",
-     "description": "While Katashiro Return is active, allies within Remedy Aura gain 20% increased movement speed."
+     "description": "While Katashiro Return is active, allies within Remedy Aura gain 15% increased movement speed."
     }
    ],
    "patches": [
@@ -41327,7 +41327,7 @@
     {
      "name": "Lingering Wraith",
      "tier": "minor",
-     "description": "Leaving Wraith Form grants 30% movement speed for 2 seconds."
+     "description": "Leaving Wraith Form grants 20% movement speed for 2 seconds."
     },
     {
      "name": "Soul Reaving",
@@ -41342,7 +41342,7 @@
     {
      "name": "Trigger Finger",
      "tier": "major",
-     "description": "Refresh Dire Triggers' cooldown whenever using an ability or reloading."
+     "description": "Refresh Dire Triggers' cooldown whenever using an ability."
     }
    ],
    "patches": [
@@ -46669,7 +46669,7 @@
     {
      "name": "Full Flight",
      "tier": "minor",
-     "description": "Increase Anchor Drone flight and grapple ranges by 25%."
+     "description": "Increase Anchor Drone flight and grapple ranges by 20%."
     },
     {
      "name": "Tight Grip",
@@ -48392,7 +48392,7 @@
     {
      "name": "Dual Thrusters",
      "tier": "major",
-     "description": "Power Slide gains an additional charge and its jump height shifts to lateral movement."
+     "description": "Power Slide gains an additional charge and its jump height shifts to lateral movement. Increases cooldown by 2 seconds."
     },
     {
      "name": "Friction Generators",
@@ -49339,7 +49339,7 @@
     {
      "name": "Full Stride",
      "tier": "major",
-     "description": "Sprint's movement speed bonus gradually increases by an additional 25% over 2 seconds."
+     "description": "Sprint's movement speed bonus gradually increases by an additional 20% over 1.5 seconds."
     },
     {
      "name": "Stim Pack",
@@ -54122,7 +54122,7 @@
     {
      "name": "Hammer Time",
      "tier": "minor",
-     "description": "Move 20% faster while Forge Hammer is equipped."
+     "description": "Move 15% faster while Forge Hammer is equipped."
     },
     {
      "name": "Pre-Heated",
@@ -57318,7 +57318,7 @@
     {
      "name": "Deep Burrow",
      "tier": "minor",
-     "description": "Drill Dash distance is 75% longer while while burrowing."
+     "description": "Drill Dash distance is 50% longer while while burrowing."
     },
     {
      "name": "Excavation Exhilaration",
@@ -59017,7 +59017,7 @@
     {
      "name": "Electric Charge",
      "tier": "minor",
-     "description": "Winston gains 10% movement speed for each enemy damaged by his primary fire, up to 30%."
+     "description": "Winston gains 7% movement speed for each enemy he is damaging by with Tesla Canon's primary fire, up to 30%."
     },
     {
      "name": "Heavy Landing",
@@ -60349,7 +60349,7 @@
      "description": "Slam into the ground below to damage and launch enemies upward.",
      "icon": "ability_wrecking-ball_3.png",
      "damage": 100.0,
-     "cooldown": 8.0,
+     "cooldown": 7.0,
      "castTime": 0.0,
      "damageLines": [
       "100 - 20"
@@ -60370,19 +60370,6 @@
    "extraAbilities": [
     {
      "hero": "Wrecking Ball",
-     "name": "Steamroller",
-     "kind": "perk",
-     "damage": 120.0,
-     "damagePerSecond": null,
-     "cooldown": null,
-     "castTime": null,
-     "lines": [
-      "120 (Tanks)"
-     ],
-     "uncertain": false
-    },
-    {
-     "hero": "Wrecking Ball",
      "name": "Hang Time",
      "kind": "perk",
      "damage": 150.0,
@@ -60393,20 +60380,33 @@
       "150 - 20"
      ],
      "uncertain": false
+    },
+    {
+     "hero": "Wrecking Ball",
+     "name": "Steamroller",
+     "kind": "perk",
+     "damage": 135.0,
+     "damagePerSecond": null,
+     "cooldown": null,
+     "castTime": null,
+     "lines": [
+      "135 (Tanks)"
+     ],
+     "uncertain": false
     }
    ],
    "releaseDate": "2018-07-24",
    "heroNumber": 28,
    "perks": [
     {
-     "name": "Steamroller",
-     "tier": "minor",
-     "description": "Roll impacts deal 100% more damage to Tanks."
-    },
-    {
      "name": "Multi-Ball",
      "tier": "minor",
      "description": "Press Ultimate within 5 seconds after using Minefield to deploy 7 additional mines."
+    },
+    {
+     "name": "Pack Rat",
+     "tier": "minor",
+     "description": "Health Packs heal an additional 100 health."
     },
     {
      "name": "Hang Time",
@@ -60414,9 +60414,9 @@
      "description": "Piledriver winds up longer, gaining air control and dealing up to 50% more damage."
     },
     {
-     "name": "Adaptive Barrier",
+     "name": "Steamroller",
      "tier": "major",
-     "description": "Adaptive Shield generates a 1 second barrier on activation."
+     "description": "Roll impacts deal 125% more damage to Tanks."
     }
    ],
    "patches": [
@@ -62650,7 +62650,7 @@
     {
      "name": "Spotter",
      "tier": "minor",
-     "description": "Projected Barrier activates ally health regeneration and increases their movement speed by 20%."
+     "description": "Projected Barrier activates ally health regeneration and increases their movement speed by 15%."
     },
     {
      "name": "Jump-Ups",

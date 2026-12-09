@@ -346,7 +346,7 @@
    "ammo": null,
    "reloadTime": null,
    "statedHps": true,
-   "detail": "115 per second"
+   "detail": "100 per second"
   },
   {
    "hero": "Illari",
@@ -994,7 +994,7 @@
    "ammo": null,
    "reloadTime": null,
    "statedHps": false,
-   "detail": "65 (instant) / 25 per second (over time) / 175 (capacity)"
+   "detail": "65 (instant) / 30 per second (over time) / 175 (capacity)"
   },
   {
    "hero": "Sombra",

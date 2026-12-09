@@ -1400,8 +1400,8 @@
    ],
    "damage": {
     "dpshot": [
-     55.0,
-     17.0
+     60.0,
+     18.0
     ],
     "falloff": [
      30.0,
@@ -1474,10 +1474,10 @@
    "fireRate": 3.0,
    "shotTime": 0.3333333333333333,
    "ammo": 4.0,
-   "reloadTime": 1.6,
+   "reloadTime": 2.0,
    "critFactor": 2.0,
    "dpsPeriodBase": 0.3333333333333333,
-   "dpsPeriodAdd": 0.4
+   "dpsPeriodAdd": 0.5
   },
   {
    "name": "Fusion Cannons",
@@ -1784,8 +1784,8 @@
    ],
    "damage": {
     "dpshot": [
-     7.5,
-     2.25
+     7.0,
+     2.1
     ],
     "falloff": [
      15.0,
@@ -2474,8 +2474,8 @@
    ],
    "damage": {
     "dpshot": [
-     35.0,
-     10.5
+     38.0,
+     11.4
     ],
     "falloff": [
      20.0,
@@ -5096,7 +5096,7 @@
    "unrankable": true,
    "detail": "5 (per drone)",
    "duration": 6.0,
-   "radius": 12.0,
+   "radius": 10.0,
    "description": "Launch a swarm of drones that reduces enemy maximum health and grants allies overhealth."
   },
   {
@@ -5942,7 +5942,7 @@
    "ammo": null,
    "reloadTime": null,
    "statedHps": true,
-   "detail": "115 per second"
+   "detail": "100 per second"
   },
   {
    "hero": "Illari",
@@ -6590,7 +6590,7 @@
    "ammo": null,
    "reloadTime": null,
    "statedHps": false,
-   "detail": "65 (instant) / 25 per second (over time) / 175 (capacity)"
+   "detail": "65 (instant) / 30 per second (over time) / 175 (capacity)"
   },
   {
    "hero": "Sombra",
