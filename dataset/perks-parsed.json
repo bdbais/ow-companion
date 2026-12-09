@@ -433,6 +433,30 @@
    "description": "Bonespur hits mark targets with spikes. Quick Melee and Violent Leap's slash detonate them for 30 explosive damage."
   },
   {
+   "hero": "Hudson",
+   "name": "Storm Protection",
+   "tier": "minor",
+   "description": "Weatherproof lasts 1 additional second"
+  },
+  {
+   "hero": "Hudson",
+   "name": "Wiretap",
+   "tier": "minor",
+   "description": "Health packs restore 30 additional health and reveal enemies that pick them up"
+  },
+  {
+   "hero": "Hudson",
+   "name": "Static Recharge",
+   "tier": "major",
+   "description": "Convert 100 health to shields. Roughhouse regenerates 75 shields over 2 seconds on impact"
+  },
+  {
+   "hero": "Hudson",
+   "name": "Knockout",
+   "tier": "major",
+   "description": "Eliminations reset the cooldown of Roughhouse"
+  },
+  {
    "hero": "Illari",
    "name": "Rapid Construction",
    "tier": "minor",

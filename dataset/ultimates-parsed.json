@@ -199,6 +199,17 @@
    "description": "Rain down a torrent of spikes, Immobilizing enemies."
   },
   {
+   "hero": "Hudson",
+   "name": "Lights Out",
+   "damage": 50.0,
+   "sustained": false,
+   "unrankable": false,
+   "detail": "50",
+   "duration": 7.7,
+   "radius": 12.0,
+   "description": "Fire an explosive that plunges the enemy into darkness, limiting their visibility. Increases Hudson's attack and movement speed"
+  },
+  {
    "hero": "Illari",
    "name": "Captive Sun",
    "damage": 160.0,

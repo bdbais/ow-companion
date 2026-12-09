@@ -820,6 +820,54 @@
    ]
   },
   {
+   "key": "hudson",
+   "name": "Hudson",
+   "role": "damage",
+   "subrole": "specialist",
+   "color": "#b49864",
+   "description": "A private detective and local legend, Hudson will stop at nothing to uncover the truth.",
+   "location": "New York, New York",
+   "age": 46,
+   "birthday": "Mar 14",
+   "health": 250,
+   "shields": 0,
+   "armor": 0,
+   "totalHitpoints": 250,
+   "portrait": "portrait_hudson.png",
+   "abilities": [
+    {
+     "name": "Stakeout",
+     "description": "Enemies that are capturing or contesting the objective are revealed to you.",
+     "icon": "ability_hudson_0.png"
+    },
+    {
+     "name": "Interrogator",
+     "description": "Handgun that fires four simultaneous shots.",
+     "icon": "ability_hudson_1.png"
+    },
+    {
+     "name": "Weatherproof",
+     "description": "Open your unbreakable umbrella to knock back enemies and block incoming damage.",
+     "icon": "ability_hudson_2.png"
+    },
+    {
+     "name": "Roughhouse",
+     "description": "Dash forward and strike enemies, slowing their movement.",
+     "icon": "ability_hudson_3.png"
+    },
+    {
+     "name": "High Line",
+     "description": "Launch a grappling hand that attaches to terrain, swinging you forward.",
+     "icon": "ability_hudson_4.png"
+    },
+    {
+     "name": "Lights Out",
+     "description": "Fire an explosive that plunges the enemy into darkness, limiting their visibility. Increases Hudson's attack and movement speed.",
+     "icon": "ability_hudson_5.png"
+    }
+   ]
+  },
+  {
    "key": "illari",
    "name": "Illari",
    "role": "support",

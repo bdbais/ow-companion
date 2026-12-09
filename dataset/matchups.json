@@ -4430,6 +4430,11 @@
    ]
   },
   {
+   "key": "hudson",
+   "hero": "Hudson",
+   "matchups": []
+  },
+  {
    "key": "illari",
    "hero": "Illari",
    "matchups": [

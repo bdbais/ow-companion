@@ -19890,6 +19890,113 @@
    ]
   },
   {
+   "key": "hudson",
+   "name": "Hudson",
+   "color": "#b49864",
+   "role": "damage",
+   "subrole": "specialist",
+   "description": "A private detective and local legend, Hudson will stop at nothing to uncover the truth.",
+   "location": "New York, New York",
+   "age": 46,
+   "birthday": "Mar 14",
+   "health": 250,
+   "shields": 0,
+   "armor": 0,
+   "totalHitpoints": 250,
+   "portrait": "portrait_hudson.png",
+   "abilities": [
+    {
+     "name": "Stakeout",
+     "description": "Enemies that are capturing or contesting the objective are revealed to you.",
+     "icon": "ability_hudson_0.png"
+    },
+    {
+     "name": "Interrogator",
+     "description": "Handgun that fires four simultaneous shots.",
+     "icon": "ability_hudson_1.png"
+    },
+    {
+     "name": "Weatherproof",
+     "description": "Open your unbreakable umbrella to knock back enemies and block incoming damage.",
+     "icon": "ability_hudson_2.png",
+     "damage": 10.0,
+     "cooldown": 8.0,
+     "castTime": null,
+     "damageLines": [
+      "10"
+     ],
+     "damageUncertain": false
+    },
+    {
+     "name": "Roughhouse",
+     "description": "Dash forward and strike enemies, slowing their movement.",
+     "icon": "ability_hudson_3.png",
+     "damage": 40.0,
+     "cooldown": 6.0,
+     "castTime": null,
+     "damageLines": [
+      "40 (initial hit)",
+      "20(over time)"
+     ],
+     "damageUncertain": true
+    },
+    {
+     "name": "High Line",
+     "description": "Launch a grappling hand that attaches to terrain, swinging you forward.",
+     "icon": "ability_hudson_4.png"
+    },
+    {
+     "name": "Lights Out",
+     "description": "Fire an explosive that plunges the enemy into darkness, limiting their visibility. Increases Hudson's attack and movement speed.",
+     "icon": "ability_hudson_5.png"
+    }
+   ],
+   "extraAbilities": [],
+   "releaseDate": "2026-12-08",
+   "heroNumber": 55,
+   "perks": [
+    {
+     "name": "Storm Protection",
+     "tier": "minor",
+     "description": "Weatherproof lasts 1 additional second"
+    },
+    {
+     "name": "Wiretap",
+     "tier": "minor",
+     "description": "Health packs restore 30 additional health and reveal enemies that pick them up"
+    },
+    {
+     "name": "Static Recharge",
+     "tier": "major",
+     "description": "Convert 100 health to shields. Roughhouse regenerates 75 shields over 2 seconds on impact"
+    },
+    {
+     "name": "Knockout",
+     "tier": "major",
+     "description": "Eliminations reset the cooldown of Roughhouse"
+    }
+   ],
+   "patches": [
+    {
+     "date": "2026-12-08",
+     "mode": "owpvp",
+     "changes": [
+      {
+       "ability": "Hero Updates",
+       "text": "Roster Updates"
+      },
+      {
+       "ability": "Hero Updates",
+       "text": "Hudson has been added to the Damage roster."
+      }
+     ],
+     "stats": [],
+     "comments": []
+    }
+   ],
+   "matchups": []
+  },
+  {
    "key": "illari",
    "name": "Illari",
    "color": "#b48364",

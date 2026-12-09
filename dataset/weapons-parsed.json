@@ -940,6 +940,39 @@
    "complete": true
   },
   {
+   "name": "Interrogator",
+   "hero": "Hudson",
+   "perk": null,
+   "baseWeapon": null,
+   "mousebutton": "M1",
+   "type": "hitscan",
+   "behavior": "standard",
+   "pellets": [
+    1.0
+   ],
+   "damage": {
+    "dpshot": [
+     68.0
+    ],
+    "falloff": [
+     15.0,
+     25.0
+    ]
+   },
+   "spread": {
+    "angle": 2.0
+   },
+   "velocity": null,
+   "fireRate": 2.5,
+   "shotTime": 0.4,
+   "ammo": 10.0,
+   "reloadTime": 1.5,
+   "critFactor": 2.0,
+   "dpsPeriodBase": 0.4,
+   "dpsPeriodAdd": 0.15,
+   "complete": true
+  },
+  {
    "name": "Solar Rifle",
    "hero": "Illari",
    "perk": null,

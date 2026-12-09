@@ -323,6 +323,24 @@
    ]
   },
   {
+   "key": "hudson",
+   "name": "Hudson",
+   "color": "#b49864",
+   "role": "damage",
+   "portrait": "portrait_hudson.png",
+   "health": 250,
+   "shields": 0,
+   "armor": 0,
+   "abilities": [
+    "Stakeout",
+    "Interrogator",
+    "Weatherproof",
+    "Roughhouse",
+    "High Line",
+    "Lights Out"
+   ]
+  },
+  {
    "key": "illari",
    "name": "Illari",
    "color": "#b48364",
@@ -1803,6 +1821,38 @@
    "critFactor": 2.0,
    "dpsPeriodBase": 0.5714285714285714,
    "dpsPeriodAdd": 0.21875
+  },
+  {
+   "name": "Interrogator",
+   "hero": "Hudson",
+   "perk": null,
+   "baseWeapon": null,
+   "mousebutton": "M1",
+   "type": "hitscan",
+   "behavior": "standard",
+   "pellets": [
+    1.0
+   ],
+   "damage": {
+    "dpshot": [
+     68.0
+    ],
+    "falloff": [
+     15.0,
+     25.0
+    ]
+   },
+   "spread": {
+    "angle": 2.0
+   },
+   "velocity": null,
+   "fireRate": 2.5,
+   "shotTime": 0.4,
+   "ammo": 10.0,
+   "reloadTime": 1.5,
+   "critFactor": 2.0,
+   "dpsPeriodBase": 0.4,
+   "dpsPeriodAdd": 0.15
   },
   {
    "name": "Solar Rifle",
@@ -4064,6 +4114,32 @@
   },
   {
    "name": "Quick Melee",
+   "hero": "Hudson",
+   "mousebutton": null,
+   "type": "melee",
+   "behavior": "standard",
+   "pellets": [
+    1.0
+   ],
+   "damage": {
+    "dpshot": [
+     40.0
+    ],
+    "falloff": null,
+    "maxRange": 2.5
+   },
+   "spread": null,
+   "velocity": null,
+   "fireRate": 1.0,
+   "shotTime": 1.0,
+   "ammo": null,
+   "reloadTime": 0.0,
+   "critFactor": 1.0,
+   "dpsPeriodBase": 1.0,
+   "dpsPeriodAdd": 0.0
+  },
+  {
+   "name": "Quick Melee",
    "hero": "Illari",
    "mousebutton": null,
    "type": "melee",
@@ -5199,6 +5275,17 @@
    "description": "Rain down a torrent of spikes, Immobilizing enemies."
   },
   {
+   "hero": "Hudson",
+   "name": "Lights Out",
+   "damage": 50.0,
+   "sustained": false,
+   "unrankable": false,
+   "detail": "50",
+   "duration": 7.7,
+   "radius": 12.0,
+   "description": "Fire an explosive that plunges the enemy into darkness, limiting their visibility. Increases Hudson's attack and movement speed"
+  },
+  {
    "hero": "Illari",
    "name": "Captive Sun",
    "damage": 160.0,
@@ -5931,6 +6018,30 @@
    "reloadTime": null,
    "statedHps": false,
    "detail": "40% of damage dealt"
+  },
+  {
+   "hero": "Hudson",
+   "name": "Wiretap",
+   "kind": "weapon",
+   "healPerShot": 30.0,
+   "healPerSecond": null,
+   "fireRate": null,
+   "ammo": null,
+   "reloadTime": null,
+   "statedHps": false,
+   "detail": "+30 from health packs"
+  },
+  {
+   "hero": "Hudson",
+   "name": "Static Recharge",
+   "kind": "weapon",
+   "healPerShot": null,
+   "healPerSecond": 37.5,
+   "fireRate": null,
+   "ammo": null,
+   "reloadTime": null,
+   "statedHps": false,
+   "detail": "37.5 per second (shields)"
   },
   {
    "hero": "Illari",

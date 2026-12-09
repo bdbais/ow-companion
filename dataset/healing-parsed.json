@@ -337,6 +337,30 @@
    "detail": "40% of damage dealt"
   },
   {
+   "hero": "Hudson",
+   "name": "Wiretap",
+   "kind": "weapon",
+   "healPerShot": 30.0,
+   "healPerSecond": null,
+   "fireRate": null,
+   "ammo": null,
+   "reloadTime": null,
+   "statedHps": false,
+   "detail": "+30 from health packs"
+  },
+  {
+   "hero": "Hudson",
+   "name": "Static Recharge",
+   "kind": "weapon",
+   "healPerShot": null,
+   "healPerSecond": 37.5,
+   "fireRate": null,
+   "ammo": null,
+   "reloadTime": null,
+   "statedHps": false,
+   "detail": "37.5 per second (shields)"
+  },
+  {
    "hero": "Illari",
    "name": "Solar Rifle Alt Fire",
    "kind": "weapon",

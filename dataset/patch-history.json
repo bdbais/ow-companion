@@ -13912,6 +13912,28 @@
    "key": "hazard"
   },
   {
+   "hero": "Hudson",
+   "patches": [
+    {
+     "date": "2026-12-08",
+     "mode": "owpvp",
+     "changes": [
+      {
+       "ability": "Hero Updates",
+       "text": "Roster Updates"
+      },
+      {
+       "ability": "Hero Updates",
+       "text": "Hudson has been added to the Damage roster."
+      }
+     ],
+     "stats": [],
+     "comments": []
+    }
+   ],
+   "key": "hudson"
+  },
+  {
    "hero": "Illari",
    "patches": [
     {

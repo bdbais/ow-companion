@@ -570,6 +570,33 @@
    "uncertain": false
   },
   {
+   "hero": "Hudson",
+   "name": "Weatherproof",
+   "kind": "ability",
+   "damage": 10.0,
+   "damagePerSecond": null,
+   "cooldown": 8.0,
+   "castTime": null,
+   "lines": [
+    "10"
+   ],
+   "uncertain": false
+  },
+  {
+   "hero": "Hudson",
+   "name": "Roughhouse",
+   "kind": "ability",
+   "damage": 40.0,
+   "damagePerSecond": null,
+   "cooldown": 6.0,
+   "castTime": null,
+   "lines": [
+    "40 (initial hit)",
+    "20(over time)"
+   ],
+   "uncertain": true
+  },
+  {
    "hero": "Illari",
    "name": "Outburst",
    "kind": "ability",

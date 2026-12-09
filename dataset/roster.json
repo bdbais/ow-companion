@@ -145,6 +145,14 @@
    "wikiBytes": 44010
   },
   {
+   "key": "hudson",
+   "name": "Hudson",
+   "role": "damage",
+   "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/d264b22e6ddd205ff85afb6711ad1c1eeaeb812a9f2b0b9a0a54d3df0db9c10e.png",
+   "wikiTitle": "Hudson",
+   "wikiBytes": 5401
+  },
+  {
    "key": "illari",
    "name": "Illari",
    "role": "support",
