@@ -963,12 +963,12 @@
     "angle": 2.0
    },
    "velocity": null,
-   "fireRate": 2.5,
-   "shotTime": 0.4,
+   "fireRate": 2.33,
+   "shotTime": 0.4291845493562232,
    "ammo": 10.0,
    "reloadTime": 1.5,
    "critFactor": 2.0,
-   "dpsPeriodBase": 0.4,
+   "dpsPeriodBase": 0.4291845493562232,
    "dpsPeriodAdd": 0.15,
    "complete": true
   },
