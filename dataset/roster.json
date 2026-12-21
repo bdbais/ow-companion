@@ -14,7 +14,7 @@
    "role": "damage",
    "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/2c38b41d79a1ce9a08b9ad8eb7edf3ff819bd448af16a5815be8c7fdb7203aa0.png",
    "wikiTitle": "Anran",
-   "wikiBytes": 54383
+   "wikiBytes": 54330
   },
   {
    "key": "ashe",
@@ -150,7 +150,7 @@
    "role": "damage",
    "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/d264b22e6ddd205ff85afb6711ad1c1eeaeb812a9f2b0b9a0a54d3df0db9c10e.png",
    "wikiTitle": "Hudson",
-   "wikiBytes": 7738
+   "wikiBytes": 7759
   },
   {
    "key": "illari",
@@ -198,7 +198,7 @@
    "role": "support",
    "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/408603fe037e8576078eaac5eab2fb251489ced4003b11f5f522776d43d0b83d.png",
    "wikiTitle": "Kiriko",
-   "wikiBytes": 70433
+   "wikiBytes": 70561
   },
   {
    "key": "lifeweaver",
@@ -318,7 +318,7 @@
    "role": "damage",
    "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/4bfd3d8b95844231115cb5bf4db03344c71bc3e865189c52403b2dc51438e63a.png",
    "wikiTitle": "Sierra",
-   "wikiBytes": 25755
+   "wikiBytes": 25874
   },
   {
    "key": "sigma",
@@ -374,7 +374,7 @@
    "role": "damage",
    "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/4504f6f15cb3feaa92ecd38e01dcf751cb5abdac2e0bb52d0555727e53277502.png",
    "wikiTitle": "Tracer",
-   "wikiBytes": 68901
+   "wikiBytes": 68974
   },
   {
    "key": "vendetta",
@@ -422,7 +422,7 @@
    "role": "support",
    "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/4959500b495b35c0908be2abda56b53f2601b2c5cc39a1cfde8df1bffd38d66d.png",
    "wikiTitle": "Wuyang",
-   "wikiBytes": 86864
+   "wikiBytes": 86863
   },
   {
    "key": "zarya",
