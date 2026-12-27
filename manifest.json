@@ -1,0 +1,7 @@
+{
+  "version": 44,
+  "weapons": "weapons.json",
+  "wiki": "wiki.json",
+  "publishedAt": "2026-12-27T05:05:48Z",
+  "commit": "dd5e64279c577479e5d28b3daefa436a2372ccc1"
+}
